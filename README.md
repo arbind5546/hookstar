@@ -1,39 +1,67 @@
-# DesiHook - Full App - Deployed
+# Hookstar ⭐ - Viral Hooks for Bharat
+**Live Demo:** https://8000-$(cat /etc/hostname 2>/dev/null | tr -d '\n').e2b.app *(sandbox)*
+**Production:** `hookstar.vercel.app` (after Vercel deploy)
 
-**Live URL (Python server in sandbox):** https://8000-<sandbox>.e2b.app
-**Vercel Deploy (Recommended for production):**
+### What is Hookstar?
+Viral 3-second hook library for Indian creators — YouTube Shorts, Instagram Reels, Facebook Reels. Unlike Hookest (global), Hookstar is **made for Bharat**: Hindi, Bhojpuri, Tamil, Telugu, Marathi + Region (North/West/South/East).
 
-### Deploy to Vercel in 1 minute (Free)
-1. Push this folder to GitHub
-2. Go to vercel.com → Add New Project → Import GitHub repo
-3. Framework preset: Other (static) → Deploy
-4. Done! You get `desihook.vercel.app`. Add custom domain later (hookbharat.com)
+### Features Live ✅
+- 26 hooks demo + 7 filters (Platform, Language incl. Bhojpuri, Region, Category incl. Music/Dance, Style, Ease, Time)
+- Full page translate: English ↔ Hindi/Bhojpuri/Tamil/Telugu/Marathi/Bengali/Gujarati/Punjabi — **hook cards also translate**
+- Phone OTP login (demo 1234) + Voice Search (hi-IN) + WhatsApp Share + Copy
+- Freemium: 50/day free → Pro ₹199/mo via Razorpay
+- **AI Hook Generator:** Type topic → 5 viral hooks in chosen language (local demo, real via OpenAI)
+- PWA install + Offline + Admin at /admin.html
 
-### Features Implemented ✅
-- Pure English UI + Translate to 8 languages (Hindi, Bhojpuri, Tamil, Telugu, Marathi, Bengali, Gujarati, Punjabi) — entire page + hook cards translate
-- 7 Filters: Platform (YT/IG/FB), Language (with Bhojpuri NEW), Region (North/West/South/East/Central/Northeast), Category (Music NEW, Dance NEW), Style, Ease, Time
-- 26 real Indian hooks with Bhojpuri, Music, Dance examples
-- Phone OTP Auth (demo OTP 1234) - no password, Bharat-friendly
-- Voice Search (hi-IN via Web Speech API)
-- WhatsApp Share + Copy Link on every hook
-- Freemium: 50 hooks/day free, Pro ₹199/mo (localStorage demo, replace with Stripe/Razorpay)
-- PWA: Install to Home Screen + offline caching (manifest.json + sw.js)
-- Admin panel at /admin.html for manual curation + auto-scraper status
-- Auto-scraper architecture documented (YouTube Data API + Apify + Whisper + GPT-4o)
-- PWA, responsive, low-data friendly
+### Deploy to GitHub + Vercel (1 minute)
 
-### Auto-Scraper Setup (After Vercel deploy)
-Set in Vercel → Env Vars:
-- YT_API_KEY
-- APIFY_TOKEN
-- OPENAI_API_KEY
-Cron: Vercel Crons → `api/cron/scrape.js` every 3 hours
+#### 1. Push to GitHub
+This repo is already `git init` + committed locally. Push to your GitHub:
 
-### Next Action for You
-1. Choose final name: DesiHook vs HookBharat (see APP_NAMES.md)
-2. Buy domain (GoDaddy/Hostinger ₹800)
-3. Hook Vercel to domain
-4. Replace demo OTP with real OTP via MSG91 / Firebase Auth
-5. Replace Razorpay test with live for Pro
+```bash
+# Create empty repo on github.com named "hookstar" (don't init README)
+# Then run:
+git remote add origin https://github.com/YOUR_USERNAME/hookstar.git
+git branch -M main
+git push -u origin main
+```
 
-All code is in /home/user/index.html (single file, easy to maintain) + /admin.html + /manifest.json + /sw.js
+Or use GitHub CLI (if installed):
+```bash
+gh repo create hookstar --public --source=. --push
+```
+
+#### 2. Deploy to Vercel (Free)
+- Go to vercel.com → Add New Project → Import `hookstar` repo → Deploy
+- Framework: **Other** (static) — no build needed
+- Instant URL: `hookstar.vercel.app`
+- Add domain: Vercel → Domains → `hookstar.in` (buy on Hostinger ₹800)
+
+#### 3. Enable Real AI + OTP + Payments
+In Vercel → Settings → Environment Variables, add:
+
+```
+OPENAI_API_KEY=sk-proj-xxxx          # for AI Generator
+MSG91_AUTH_KEY=xxxx                  # for real OTP
+MSG91_TEMPLATE_ID=xxxx               # optional
+RAZORPAY_KEY_ID=rzp_live_xxxx
+RAZORPAY_KEY_SECRET=xxxx
+```
+
+Redeploy → Done! Demo fallbacks auto-switch to real services when keys present.
+
+**Test real integrations:**
+- AI: Open AI Generator modal → type "saree under 500" → should call OpenAI if key set
+- OTP: Login → Enter phone → Check phone for real OTP (instead of 1234)
+- Razorpay: Click Go Pro → Real Razorpay checkout opens
+
+### Local Dev
+```bash
+python3 -m http.server 8000
+# open http://localhost:8000
+```
+
+### Tech
+Single file `index.html` (Tailwind) + `api/*.js` (Vercel serverless) + `manifest.json` + `sw.js`. No build step.
+
+Made with ❤️ in Dādri, UP for Bharat creators.
