@@ -1,16 +1,14 @@
 name: Scrape Hooks Every 3 Hours (Free)
-
 on:
   schedule:
-    - cron: '0 */3 * * *'  # every 3 hours
-  workflow_dispatch: # lets you run manually
-
+    - cron: '0 */3 * * *'  # every 3 hours - free via GitHub Actions
+  workflow_dispatch: # allow manual run
 jobs:
   scrape:
     runs-on: ubuntu-latest
     steps:
       - name: Trigger Hookstar Scraper
         run: |
-          echo "Triggering Hookstar scraper..."
-          curl -s https://hookstar-bharat.vercel.app/api/cron/scrape || curl -s https://hookstar.vercel.app/api/cron/scrape
+          echo "Triggering https://hookstar.vercel.app/api/cron/scrape"
+          curl -s https://hookstar.vercel.app/api/cron/scrape
           echo "Done!"
