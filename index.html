@@ -1,0 +1,2818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#FF6B00">
+<title>Hookstar — Viral Hooks for Bharat | YouTube, Instagram & Facebook</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: { 'poppins': ['Poppins','sans-serif'], 'inter': ['Inter','sans-serif'] },
+      colors: { 'desi-orange': '#FF6B00', 'desi-green': '#138808', 'desi-navy': '#0F172A' }
+    }
+  }
+}
+</script>
+<style>
+  *{font-family:'Inter',sans-serif}
+  h1,h2,h3,h4{font-family:'Poppins',sans-serif}
+  .scrollbar-hide::-webkit-scrollbar{display:none}.scrollbar-hide{-ms-overflow-style:none;scrollbar-width:none}
+  .card-hover{transition:all 0.3s ease}
+  .card-hover:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(0,0,0,0.12)}
+  .gradient-text{background:linear-gradient(135deg,#FF6B00 0%,#FF9933 50%,#138808 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+  .platform-yt{background:#FF0000}.platform-ig{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}.platform-fb{background:#1877F2}
+  .filter-label{font-size:11px;letter-spacing:0.08em;font-weight:800;color:#64748B;text-transform:uppercase}
+  .chip{transition:all 0.2s}
+  .chip.active{background:#0F172A;color:white !important;border-color:#0F172A}
+  .chip.active i{color:white !important}
+</style>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body class="bg-[#F8FAFC] text-slate-900">
+
+<!-- Top Bar -->
+<div class="bg-desi-navy text-white text-xs md:text-sm py-2 px-4 flex items-center justify-between">
+  <div class="flex items-center gap-2">
+    <span class="bg-desi-orange px-2 py-0.5 rounded font-bold text-[10px] tracking-widest">NEW</span>
+    <span>🇮🇳 Made for Bharat Creators • 2,847 hooks tracked today • UI in English + Regional Translate</span>
+  </div>
+  <div class="hidden md:flex items-center gap-2">
+    <span class="opacity-70 text-xs">Trending: #IPL2026 • #ShadiSeason • #BoardExams</span>
+    <button onclick="document.getElementById('howModal').classList.remove('hidden')" class="bg-white text-desi-navy px-3 py-1 rounded-full font-bold text-xs">❓ How to Use?</button>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+  <div class="max-w-[1280px] mx-auto px-4 md:px-6 h-[64px] flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-orange-500 to-green-600 flex items-center justify-center text-white font-black text-lg">★</div>
+      <div>
+        <div class="font-black text-[18px] leading-none tracking-tight">Hookstar</div>
+        <div class="text-[10px] tracking-[0.15em] font-semibold text-slate-500 -mt-0.5">FOR CREATORS</div>
+      </div>
+      <span class="hidden md:inline-flex ml-2 bg-green-50 border border-green-200 text-green-700 text-[11px] font-bold px-2.5 py-1 rounded-full">✓ Free for everyone</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <div class="hidden md:flex items-center gap-1.5 bg-slate-100 border border-slate-200 rounded-full pl-2 pr-1 py-1">
+        <span class="text-[11px] font-bold text-slate-600 hidden lg:inline">🌐 Translate:</span>
+        <select id="translateSelect" onchange="translateUI(this.value)" class="bg-white border border-slate-200 rounded-full px-2.5 py-1 text-xs font-bold focus:outline-none">
+          <option value="en">English (Default)</option>
+          <option value="hi">हिन्दी - Hindi</option>
+          <option value="bho">भोजपुरी - Bhojpuri</option>
+          <option value="ta">தமிழ் - Tamil</option>
+          <option value="te">తెలుగు - Telugu</option>
+          <option value="mr">मराठी - Marathi</option>
+          <option value="bn">বাংলা - Bengali</option>
+          <option value="gu">Gujarati</option>
+          <option value="pa">Punjabi</option>
+        </select>
+      </div>
+      <span id="usageBadge" class="inline-flex bg-amber-50 border border-amber-200 text-amber-700 text-[11px] font-bold px-2.5 py-1 rounded-full">0/50 free today</span>
+      <button id="installBtn" onclick="installPWA()" class="hidden bg-green-600 text-white px-3 py-2 rounded-full text-xs font-bold"><i class="fa-solid fa-download mr-1"></i> Install App</button>
+      <button id="authBtn" onclick="openAuth()" class="hidden md:inline-flex bg-white border-2 border-slate-200 px-3 py-2 rounded-full text-xs font-bold"><i class="fa-solid fa-user mr-1"></i> Login</button>
+      <span id="userBadge" class="hidden md:inline-flex bg-slate-100 text-slate-600 text-[11px] font-bold px-2.5 py-1 rounded-full"></span>
+      <button onclick="document.getElementById('aiModal').classList.remove('hidden')" class="hidden md:inline-flex bg-gradient-to-r from-purple-600 to-pink-600 text-white px-4 py-2 rounded-full text-sm font-bold hover:opacity-90"><i class="fa-solid fa-wand-magic-sparkles mr-1"></i> AI Generator</button>
+      <button onclick="document.getElementById('submitModal').classList.remove('hidden')" class="hidden md:inline-flex bg-slate-900 text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-black">+ Submit Hook</button>
+      <button class="bg-desi-orange text-white px-5 py-2 rounded-full text-sm font-bold hover:bg-orange-600">Get Started Free</button>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero - Super Intuitive -->
+<section class="max-w-[1280px] mx-auto px-4 md:px-6 pt-6 pb-2">
+  <div class="bg-white rounded-[24px] border border-slate-200 p-5 md:p-8 shadow-sm">
+    <div class="grid lg:grid-cols-[1.2fr_0.8fr] gap-8 items-center">
+      <div>
+        <div class="inline-flex items-center gap-2 bg-orange-50 border border-orange-200 rounded-full px-3 py-1 text-xs font-bold text-orange-700">
+          <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span> <span data-t="hero_badge">Live: Today's Most Viral Hooks</span>
+        </div>
+        <h1 class="text-[30px] md:text-[42px] font-extrabold leading-[0.95] tracking-tight mt-3">
+          <span data-t="hero1">Go Viral in</span> <span class="gradient-text" data-t="hero2">3 Seconds</span><br>
+          <span class="text-slate-700 text-[22px] md:text-[28px]" data-t="hero3">For YouTube • Instagram • Facebook</span>
+        </h1>
+        <p class="text-slate-600 mt-3 text-[14px] md:text-[15px] leading-relaxed max-w-[620px]" data-t="hero_desc">
+          No complex editing needed! Just <b>find today's viral hook, copy it, and use it</b> in your video. Every hook is only the first 3 seconds.
+        </p>
+
+        <!-- 3 Steps - Visual Guide for non-tech -->
+        <div class="grid grid-cols-3 gap-2 md:gap-3 mt-5">
+          <div class="bg-[#FFF7ED] border border-orange-100 rounded-2xl p-3 text-center">
+            <div class="w-10 h-10 mx-auto bg-white border rounded-xl flex items-center justify-center text-lg">👀</div>
+            <div class="font-bold text-xs mt-2" data-t="step1">1. Browse</div>
+            <div class="text-[11px] text-slate-600" data-t="step1_sub">Pick viral hook</div>
+          </div>
+          <div class="bg-[#F0FDF4] border border-green-100 rounded-2xl p-3 text-center">
+            <div class="w-10 h-10 mx-auto bg-white border rounded-xl flex items-center justify-center text-lg">📋</div>
+            <div class="font-bold text-xs mt-2" data-t="step2">2. Copy</div>
+            <div class="text-[11px] text-slate-600" data-t="step2_sub">Copy text</div>
+          </div>
+          <div class="bg-[#EFF6FF] border border-blue-100 rounded-2xl p-3 text-center">
+            <div class="w-10 h-10 mx-auto bg-white border rounded-xl flex items-center justify-center text-lg">🚀</div>
+            <div class="font-bold text-xs mt-2" data-t="step3">3. Post</div>
+            <div class="text-[11px] text-slate-600" data-t="step3_sub">Grow views</div>
+          </div>
+        </div>
+
+        <!-- Search - Big & Simple -->
+        <div class="mt-5">
+          <label class="filter-label" data-t="search_label">🔍 SEARCH HOOKS</label>
+          <div class="flex gap-2 mt-1.5 max-w-[600px]">
+            <div class="flex-1 relative">
+              <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i>
+              <input id="searchInput" placeholder="Try: 'saree', 'money', 'wedding', 'dance', 'bhojpuri song'..." class="w-full pl-11 pr-11 py-3.5 bg-slate-50 border-2 border-slate-200 rounded-2xl text-sm font-medium focus:outline-none focus:border-orange-300 focus:bg-white">
+              <button id="voiceBtn" onclick="startVoice()" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 bg-white border rounded-full flex items-center justify-center text-slate-500 hover:text-orange-600" title="Bol kar search karo"><i class="fa-solid fa-microphone text-xs"></i></button>
+            </div>
+            <button onclick="doSearch()" class="bg-desi-navy text-white px-7 rounded-2xl font-bold text-sm hover:bg-black" data-t="search_btn">Search</button>
+          </div>
+          <div class="flex flex-wrap gap-1.5 mt-2.5">
+            <span class="text-xs font-bold text-slate-500 py-1" data-t="try">Try:</span>
+            <button onclick="quickSearch('POV')" class="chip bg-white border border-slate-200 px-3 py-1.5 rounded-full text-xs font-semibold hover:bg-slate-50">POV 😭</button>
+            <button onclick="quickSearch('3 galti')" class="chip bg-white border border-slate-200 px-3 py-1.5 rounded-full text-xs font-semibold hover:bg-slate-50">3 Galtiyaan</button>
+            <button onclick="quickSearch('Mummy')" class="chip bg-white border border-slate-200 px-3 py-1.5 rounded-full text-xs font-semibold hover:bg-slate-50">Mummy Hack 🤯</button>
+            <button onclick="quickSearch('Wait')" class="chip bg-white border border-slate-200 px-3 py-1.5 rounded-full text-xs font-semibold hover:bg-slate-50">Wait for it</button>
+            <button onclick="quickSearch('500')" class="chip bg-white border border-slate-200 px-3 py-1.5 rounded-full text-xs font-semibold hover:bg-slate-50">₹500 se ₹50000</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Live Demo Card -->
+      <div class="relative">
+        <div class="bg-slate-900 rounded-[24px] p-3 shadow-xl">
+          <div class="flex items-center justify-between text-white px-1 pb-2">
+            <span class="text-xs font-bold flex items-center gap-2"><span class="w-2 h-2 bg-red-500 rounded-full animate-pulse"></span> AAJ KA #1 HOOK • LIVE</span>
+            <span class="text-[11px] bg-green-500 px-2 py-0.5 rounded-full font-bold">↑ 324% • 6 ghante me</span>
+          </div>
+          <div class="relative rounded-2xl overflow-hidden bg-black aspect-[9/11] max-h-[420px]">
+            <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=600&q=80" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent"></div>
+            <div class="absolute top-3 left-3 flex gap-1.5">
+              <span class="bg-white text-black text-[10px] font-black px-2 py-1 rounded-full">HOOK • first 3 sec</span>
+              <span class="bg-red-600 text-white text-[10px] font-bold px-2 py-1 rounded-full">YouTube</span>
+            </div>
+            <div class="absolute bottom-0 p-4 text-white">
+              <p class="font-black text-[20px] leading-none">“Ye 3 galtiyan mat karo<br>warna Instagram kabhi<br>grow nahi hoga!”</p>
+              <div class="flex items-center gap-2 mt-3 text-xs opacity-90">
+                <img src="https://i.pravatar.cc/100?img=15" class="w-6 h-6 rounded-full border-2 border-white">
+                <span class="font-semibold">@growthwith_rahul</span><span>• 4.2M views</span>
+              </div>
+            </div>
+            <button onclick="openDetail(1)" class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-lg hover:scale-105 transition">
+              <i class="fa-solid fa-play ml-0.5 text-slate-900"></i>
+            </button>
+          </div>
+          <div class="grid grid-cols-3 gap-2 mt-3 text-center">
+            <div class="bg-white/10 backdrop-blur rounded-xl p-2 text-white"><div class="text-[10px] opacity-70 font-bold">VIEWS</div><div class="font-black text-sm">4.2M</div></div>
+            <div class="bg-white/10 backdrop-blur rounded-xl p-2 text-white"><div class="text-[10px] opacity-70 font-bold">LIKES</div><div class="font-black text-sm">89K</div></div>
+            <div class="bg-green-500 rounded-xl p-2 text-white"><div class="text-[10px] font-bold">SCORE</div><div class="font-black text-sm">9.4/10 🔥</div></div>
+          </div>
+        </div>
+        <div class="hidden md:flex absolute -right-3 -bottom-4 bg-white rounded-2xl shadow-xl border p-3 gap-3 items-center w-[270px]">
+          <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200" class="w-10 h-10 rounded-full object-cover">
+          <div class="flex-1"><div class="text-xs font-bold">Rahul ne copy kiya</div><div class="text-xs text-slate-500">24h me 2.3M views 🚀</div></div>
+          <span class="text-green-600 text-xs font-black">+412%</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FILTERS - Super Intuitive -->
+<section id="library" class="max-w-[1280px] mx-auto px-4 md:px-6 mt-4">
+  <div class="bg-white rounded-[20px] border border-slate-200 shadow-sm overflow-hidden">
+    <!-- Header -->
+    <div class="px-5 md:px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100">
+      <div>
+        <h2 class="font-extrabold text-[17px] flex items-center gap-2">📚 <span data-t="lib_title">Viral Hooks Library</span> <span class="bg-slate-900 text-white text-[11px] px-2 py-1 rounded-full" id="countBadge">16 hooks</span></h2>
+        <p class="text-xs text-slate-500 mt-0.5" data-t="lib_sub"><span data-t="lib_sub">Choose the best hook with filters below • New trends every 3 hours</span></p>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="text-xs font-bold text-slate-600 hidden md:inline" data-t="sort">Sort:</span>
+        <select id="sortSelect" onchange="render()" class="bg-slate-50 border-2 border-slate-200 rounded-full px-3 py-2 text-sm font-bold">
+          <option value="trending">🔥 Aaj Viral</option>
+          <option value="views">👁️ Zyada Views</option>
+          <option value="recent">⚡ Naya Hook</option>
+          <option value="saves">🔖 Sabse Copy Kiya</option>
+        </select>
+        <button id="clearBtn" onclick="clearAll()" class="hidden text-xs font-bold text-orange-600 border border-orange-200 bg-orange-50 px-3 py-2 rounded-full hover:bg-orange-100">✕ Clear</button>
+      </div>
+    </div>
+
+    <!-- Filter Groups - Visual & Bilingual -->
+    <div class="p-5 md:p-6 space-y-5">
+
+      <!-- Row 1: Platform -->
+      <div>
+        <div class="flex items-center gap-2 mb-2">
+          <span class="filter-label"><span data-t="filter_platform">1️⃣ WHERE TO POST? • Platform</span></span>
+          <span class="text-[11px] bg-slate-100 px-2 py-0.5 rounded-full font-medium">YouTube / Insta / FB</span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button data-filter="platform" data-value="all" class="chip active border-2 border-slate-900 px-4 py-2.5 rounded-full text-sm font-bold flex items-center gap-2"><i class="fa-solid fa-layer-group"></i> All Platforms</button>
+          <button data-filter="platform" data-value="YouTube" class="chip bg-white border-2 border-slate-200 px-4 py-2.5 rounded-full text-sm font-bold flex items-center gap-2 hover:border-red-200"><i class="fa-brands fa-youtube text-red-600 text-base"></i> YouTube <span class="bg-slate-100 text-xs px-1.5 py-0.5 rounded-full">Shorts</span></button>
+          <button data-filter="platform" data-value="Instagram" class="chip bg-white border-2 border-slate-200 px-4 py-2.5 rounded-full text-sm font-bold flex items-center gap-2 hover:border-pink-200"><i class="fa-brands fa-instagram text-pink-600 text-base"></i> Instagram <span class="bg-slate-100 text-xs px-1.5 py-0.5 rounded-full">Reels</span></button>
+          <button data-filter="platform" data-value="Facebook" class="chip bg-white border-2 border-slate-200 px-4 py-2.5 rounded-full text-sm font-bold flex items-center gap-2 hover:border-blue-200"><i class="fa-brands fa-facebook text-blue-600 text-base"></i> Facebook <span class="bg-slate-100 text-xs px-1.5 py-0.5 rounded-full">Reels</span></button>
+        </div>
+      </div>
+
+      <!-- Row 2: Language -->
+      <div>
+        <div class="flex items-center gap-2 mb-2">
+          <span class="filter-label"><span data-t="filter_lang">2️⃣ CHOOSE LANGUAGE</span></span>
+          <span class="text-[11px] text-slate-500"><span data-t="filter_lang_sub">Which language do you create videos in?</span></span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button data-filter="lang" data-value="all" class="chip active border-2 border-slate-900 px-4 py-2 rounded-full text-sm font-bold">🌐 All Languages</button>
+          <button data-filter="lang" data-value="Hinglish" class="chip bg-amber-50 border-2 border-amber-200 px-4 py-2 rounded-full text-sm font-bold hover:bg-amber-100">Hinglish 🔥 <span class="text-[11px] opacity-60">Most Viral</span></button>
+          <button data-filter="lang" data-value="Hindi" class="chip bg-white border-2 border-slate-200 px-4 py-2 rounded-full text-sm font-bold">Hindi</button>
+          <button data-filter="lang" data-value="Bhojpuri" class="chip bg-orange-50 border-2 border-orange-300 px-4 py-2 rounded-full text-sm font-bold hover:bg-orange-100">🔥 Bhojpuri <span class="text-[11px] bg-orange-600 text-white px-1.5 py-0.5 rounded-full">NEW</span></button>
+          <button data-filter="lang" data-value="Tamil" class="chip bg-white border-2 border-slate-200 px-3 py-2 rounded-full text-sm font-bold">தமிழ் Tamil</button>
+          <button data-filter="lang" data-value="Telugu" class="chip bg-white border-2 border-slate-200 px-3 py-2 rounded-full text-sm font-bold">తెలుగు Telugu</button>
+          <button data-filter="lang" data-value="Marathi" class="chip bg-white border-2 border-slate-200 px-3 py-2 rounded-full text-sm font-bold">मराठी Marathi</button>
+          <button data-filter="lang" data-value="Bengali" class="chip bg-white border-2 border-slate-200 px-3 py-2 rounded-full text-sm font-bold">বাংলা Bengali</button>
+          <button data-filter="lang" data-value="Gujarati" class="chip bg-white border-2 border-slate-200 px-3 py-2 rounded-full text-sm font-bold">Gujarati</button>
+          <button data-filter="lang" data-value="Punjabi" class="chip bg-white border-2 border-slate-200 px-3 py-2 rounded-full text-sm font-bold">Punjabi</button>
+        </div>
+      </div>
+
+      <!-- Row 3: REGION - NEW -->
+      <div class="bg-gradient-to-r from-orange-50 to-green-50 rounded-2xl p-4 border-2 border-orange-100">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="filter-label text-orange-800"><span data-t="filter_region">3️⃣ 📍 REGION / STATE • Who will watch?</span></span>
+          <span class="bg-white border border-orange-200 text-orange-700 text-[11px] font-bold px-2 py-1 rounded-full">NEW • Bahut Important!</span>
+        </div>
+        <p class="text-xs text-slate-600 mb-3"><span data-t="filter_region_desc">If you create for a local shop or city, choose a region — locals will see it more.</span></p>
+        <div class="flex flex-wrap gap-2">
+          <button data-filter="region" data-value="all" class="chip active border-2 border-slate-900 px-4 py-2.5 rounded-full text-sm font-bold">🇮🇳 All India</button>
+          <button data-filter="region" data-value="North" class="chip bg-white border-2 border-slate-200 px-3.5 py-2.5 rounded-full text-sm font-bold hover:border-orange-200">🏔️ North <span class="text-xs opacity-60">Delhi, UP, Punjab, Haryana</span></button>
+          <button data-filter="region" data-value="West" class="chip bg-white border-2 border-slate-200 px-3.5 py-2.5 rounded-full text-sm font-bold hover:border-orange-200">🌊 West <span class="text-xs opacity-60">Mumbai, Gujarat, Rajasthan</span></button>
+          <button data-filter="region" data-value="South" class="chip bg-white border-2 border-slate-200 px-3.5 py-2.5 rounded-full text-sm font-bold hover:border-green-200">🌴 South <span class="text-xs opacity-60">Chennai, Bangalore, Hyderabad</span></button>
+          <button data-filter="region" data-value="East" class="chip bg-white border-2 border-slate-200 px-3.5 py-2.5 rounded-full text-sm font-bold hover:border-yellow-200">🌅 East <span class="text-xs opacity-60">Kolkata, Bihar, Odisha</span></button>
+          <button data-filter="region" data-value="Central" class="chip bg-white border-2 border-slate-200 px-3.5 py-2.5 rounded-full text-sm font-bold">🏛️ Central <span class="text-xs opacity-60">MP, Chhattisgarh, Nagpur</span></button>
+          <button data-filter="region" data-value="Northeast" class="chip bg-white border-2 border-slate-200 px-3.5 py-2.5 rounded-full text-sm font-bold">⛰️ Northeast <span class="text-xs opacity-60">Assam, Meghalaya</span></button>
+        </div>
+      </div>
+
+      <!-- Row 4: Category -->
+      <div>
+        <div class="flex items-center gap-2 mb-2">
+          <span class="filter-label"><span data-t="filter_topic">4️⃣ WHAT IS THE TOPIC? • Category</span></span>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button data-filter="category" data-value="all" class="chip active border-2 border-slate-900 px-4 py-2 rounded-full text-sm font-bold">✨ All Topics</button>
+          <button data-filter="category" data-value="Comedy" class="chip bg-white border-2 border-slate-200 px-3 py-2 rounded-full text-sm font-bold">😂 Comedy & POV</button>
+          <button data-filter="category" data-value="Finance" class="chip bg-white border-2 border-slate-200 px-3 py-2 rounded-full text-sm font-bold">💰 Finance</button>
+          <button data-filter="category" data-value="Fashion" class="chip bg-white border-2 border-slate-200 px-3 py-2 rounded-full text-sm font-bold">👗 Fashion</button>
+          <button data-filter="category" data-value="Food" class="chip bg-white border-2 border-slate-200 px-3 py-2 rounded-full text-sm font-bold">🍛 Food</button>
+          <button data-filter="category" data-value="Music" class="chip bg-purple-50 border-2 border-purple-200 px-3 py-2 rounded-full text-sm font-bold hover:bg-purple-100">🎵 Music <span class="text-[11px] bg-purple-600 text-white px-1.5 py-0.5 rounded-full">NEW</span></button>
+          <button data-filter="category" data-value="Dance" class="chip bg-pink-50 border-2 border-pink-200 px-3 py-2 rounded-full text-sm font-bold hover:bg-pink-100">💃 Dance <span class="text-[11px] bg-pink-600 text-white px-1.5 py-0.5 rounded-full">NEW</span></button>
+          <button data-filter="category" data-value="Education" class="chip bg-white border-2 border-slate-200 px-3 py-2 rounded-full text-sm font-bold">📚 Education</button>
+          <button data-filter="category" data-value="Fitness" class="chip bg-white border-2 border-slate-200 px-3 py-2 rounded-full text-sm font-bold">💪 Fitness</button>
+          <button data-filter="category" data-value="Business" class="chip bg-white border-2 border-slate-200 px-3 py-2 rounded-full text-sm font-bold">🏪 Business</button>
+        </div>
+      </div>
+
+      <!-- More Filters Toggle -->
+      <button onclick="toggleMore()" id="moreBtn" class="w-full border-2 border-dashed border-slate-300 rounded-xl py-3 text-sm font-bold text-slate-700 hover:bg-slate-50 flex items-center justify-center gap-2">
+        <i class="fa-solid fa-sliders" id="moreIcon"></i> <span id="moreText"><span data-t="more_btn">More Filters (Ease / Time / Style) • 3 more</span></span> <i class="fa-solid fa-chevron-down text-xs" id="moreChevron"></i>
+      </button>
+
+      <!-- Hidden More Filters -->
+      <div id="moreFilters" class="hidden space-y-5 pt-2">
+
+        <!-- Hook Style -->
+        <div>
+          <div class="filter-label mb-2">🎬 VIDEO KA STYLE KYA HAI? • Hook Type <span class="normal-case font-medium text-slate-500 text-[11px]">Samjho: Kaise shuru karna hai?</span></div>
+          <div class="flex flex-wrap gap-2">
+            <button data-filter="type" data-value="all" class="chip active border-2 border-slate-900 px-4 py-2 rounded-full text-sm font-bold">All Styles</button>
+            <button data-filter="type" data-value="Text" class="chip bg-white border-2 border-slate-200 px-4 py-2 rounded-full text-sm font-bold">📝 Text Overlay <span class="text-xs opacity-60">Text on screen</span></button>
+            <button data-filter="type" data-value="Spoken" class="chip bg-white border-2 border-slate-200 px-4 py-2 rounded-full text-sm font-bold">🗣️ Spoken <span class="text-xs opacity-60">You speak</span></button>
+            <button data-filter="type" data-value="Transition" class="chip bg-white border-2 border-slate-200 px-4 py-2 rounded-full text-sm font-bold">✨ Transition <span class="text-xs opacity-60">Quick cut</span></button>
+          </div>
+        </div>
+
+        <!-- Difficulty -->
+        <div>
+          <div class="filter-label mb-2"><span data-t="filter_ease">⭐ HOW EASY TO MAKE? • Difficulty</span> <span data-t="filter_ease_sub" class="normal-case font-medium text-slate-500 text-[11px]">Can you make on phone?</span></div>
+          <div class="flex flex-wrap gap-2">
+            <button data-filter="difficulty" data-value="all" class="chip active border-2 border-slate-900 px-4 py-2 rounded-full text-sm font-bold">All Levels</button>
+            <button data-filter="difficulty" data-value="Easy" class="chip bg-green-50 border-2 border-green-200 px-4 py-2 rounded-full text-sm font-bold">🟢 Very Easy <span class="text-xs opacity-60">Phone only</span></button>
+            <button data-filter="difficulty" data-value="Medium" class="chip bg-amber-50 border-2 border-amber-200 px-4 py-2 rounded-full text-sm font-bold">🟡 Needs Editing</button>
+            <button data-filter="difficulty" data-value="Pro" class="chip bg-white border-2 border-slate-200 px-4 py-2 rounded-full text-sm font-bold">🔴 Pro Edit</button>
+          </div>
+        </div>
+
+        <!-- Time / Trending -->
+        <div>
+          <div class="filter-label mb-2"><span data-t="filter_time">⏰ WHEN IS IT TRENDING? • Time</span></div>
+          <div class="flex flex-wrap gap-2">
+            <button data-filter="time" data-value="all" class="chip active border-2 border-slate-900 px-4 py-2 rounded-full text-sm font-bold">All Time</button>
+            <button data-filter="time" data-value="Today" class="chip bg-red-50 border-2 border-red-200 px-4 py-2 rounded-full text-sm font-bold">🔥 Today <span class="text-xs bg-red-600 text-white px-1.5 py-0.5 rounded-full">HOT</span></button>
+            <button data-filter="time" data-value="Week" class="chip bg-white border-2 border-slate-200 px-4 py-2 rounded-full text-sm font-bold">📅 This Week</button>
+            <button data-filter="time" data-value="Month" class="chip bg-white border-2 border-slate-200 px-4 py-2 rounded-full text-sm font-bold">🗓️ This Month</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Filters Display -->
+      <div id="activeBox" class="hidden bg-slate-900 rounded-xl px-4 py-3 flex flex-wrap items-center gap-2 text-white">
+        <span class="text-xs font-bold opacity-80">Active filters:</span>
+        <div id="activeTags" class="flex flex-wrap gap-1.5"></div>
+        <button onclick="clearAll()" class="ml-auto text-xs bg-white text-slate-900 px-3 py-1 rounded-full font-bold">Clear All ✕</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Grid -->
+<section class="max-w-[1280px] mx-auto px-4 md:px-6 mt-4 pb-10">
+  <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-5"></div>
+  <div class="text-center mt-8">
+    <button onclick="loadMore()" class="bg-white border-2 border-slate-200 px-8 py-3 rounded-full font-bold hover:bg-slate-50 shadow-sm">Load 12 More Hooks →</button>
+    <p class="text-xs text-slate-500 mt-2"><span id="showingCount">12</span> showing • Total <span id="totalCount">16</span> hooks</p>
+  </div>
+</section>
+
+<!-- Help Section -->
+<section class="bg-white border-y border-slate-200 py-10">
+  <div class="max-w-[1280px] mx-auto px-4 md:px-6">
+    <h2 class="text-2xl font-extrabold text-center"><span data-t="tips_title">How to Go Viral From Home? • 3 Tips</span></h2>
+    <div class="grid md:grid-cols-3 gap-6 mt-8">
+      <div class="bg-[#FFF7ED] border-2 border-orange-100 rounded-2xl p-6">
+        <div class="w-12 h-12 rounded-xl bg-orange-500 text-white flex items-center justify-center text-xl">✂️</div>
+        <h3 class="font-bold mt-4"><span data-t="tip1_t">Only Change First 3 Seconds</span></h3>
+        <p class="text-sm text-slate-600 mt-2"><span data-t="tip1_d">Keep the full video same, just copy the opening text/hook from Hookstar. Views will grow 3x.</span></p>
+      </div>
+      <div class="bg-[#F0FDF4] border-2 border-green-100 rounded-2xl p-6">
+        <div class="w-12 h-12 rounded-xl bg-green-600 text-white flex items-center justify-center text-xl">📍</div>
+        <h3 class="font-bold mt-4"><span data-t="tip2_t">Use Your City Name</span></h3>
+        <p class="text-sm text-slate-600 mt-2"><span data-t="tip2_d">"Delhi boys..." "Nagpur saree..." — Facebook shows local hooks 5x more.</span></p>
+      </div>
+      <div class="bg-[#EFF6FF] border-2 border-blue-100 rounded-2xl p-6">
+        <div class="w-12 h-12 rounded-xl bg-blue-600 text-white flex items-center justify-center text-xl">📱</div>
+        <h3 class="font-bold mt-4"><span data-t="tip3_t">Phone is Enough</span></h3>
+        <p class="text-sm text-slate-600 mt-2"><span data-t="tip3_d">Choose "Very Easy" filter — no laptop needed, make it with CapCut / VN app only.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="bg-desi-navy text-white py-8">
+  <div class="max-w-[1280px] mx-auto px-4 md:px-6 flex flex-col md:flex-row justify-between gap-6">
+    <div>
+      <div class="flex items-center gap-2"><div class="w-8 h-8 rounded-lg bg-gradient-to-br from-orange-500 to-green-600 flex items-center justify-center font-black">★</div><span class="font-black">Hookstar</span><span class="text-xs opacity-60 ml-2">© 2026 • from Dādri, UP with ❤️</span></div>
+      <p class="text-xs opacity-60 mt-2 max-w-[520px]"><span data-t="footer_note">Not affiliated with YouTube, Instagram or Facebook — for inspiration only. Copy and make it in your own voice.</span></p>
+    </div>
+    <div class="flex gap-3">
+      <a class="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20"><i class="fa-brands fa-instagram"></i></a>
+      <a class="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20"><i class="fa-brands fa-youtube"></i></a>
+      <a class="w-9 h-9 bg-white/10 rounded-full flex items-center justify-center hover:bg-white/20"><i class="fa-brands fa-facebook"></i></a>
+    </div>
+  </div>
+</footer>
+
+<!-- Detail Modal -->
+<div id="detailModal" class="hidden fixed inset-0 z-50">
+  <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeDetail()"></div>
+  <div class="absolute inset-0 flex items-center justify-center p-3 md:p-4">
+    <div class="bg-white rounded-[20px] max-w-[860px] w-full max-h-[92vh] overflow-hidden flex flex-col md:flex-row shadow-2xl">
+      <div class="md:w-[380px] bg-black relative aspect-[9/11] md:aspect-auto shrink-0">
+        <img id="mThumb" src="" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+        <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+          <span id="mPlatform" class="text-[11px] font-bold px-2 py-1 rounded-full text-white"></span>
+          <span class="bg-white text-black text-[10px] font-black px-2 py-1 rounded-full">HOOK • first 3 sec</span>
+        </div>
+        <div class="absolute bottom-0 p-4 text-white">
+          <p id="mHook" class="font-black text-xl leading-tight"></p>
+          <div id="mMeta" class="text-xs opacity-80 mt-2"></div>
+        </div>
+      </div>
+      <div class="flex-1 p-5 overflow-y-auto">
+        <div class="flex justify-between items-start gap-3">
+          <div>
+            <div id="mCategory" class="text-xs font-bold text-orange-600"></div>
+            <h3 id="mTitle" class="font-bold text-[15px] leading-tight mt-1"></h3>
+            <div id="mRegionTag" class="mt-2 inline-flex items-center gap-1 bg-orange-50 border border-orange-200 text-orange-700 text-xs font-bold px-2 py-1 rounded-full"></div>
+          </div>
+          <button onclick="closeDetail()" class="w-8 h-8 bg-slate-100 rounded-full flex items-center justify-center shrink-0"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="grid grid-cols-3 gap-2 mt-4">
+          <div class="bg-slate-50 rounded-xl p-3 text-center"><div class="text-[10px] font-bold text-slate-500">VIEWS</div><div id="mViews" class="font-black"></div></div>
+          <div class="bg-slate-50 rounded-xl p-3 text-center"><div class="text-[10px] font-bold text-slate-500">LIKES</div><div id="mLikes" class="font-black"></div></div>
+          <div class="bg-green-50 border border-green-200 rounded-xl p-3 text-center"><div class="text-[10px] font-bold text-green-700">SCORE</div><div id="mScore" class="font-black text-green-600"></div></div>
+        </div>
+        <div class="mt-4 space-y-3">
+          <div class="bg-orange-50 border-2 border-orange-200 rounded-xl p-3">
+            <div class="text-xs font-black text-orange-800">🧠 Ye hook kyun viral hua?</div>
+            <p id="mWhy" class="text-sm text-slate-700 mt-1"></p>
+            <p id="mTip" class="text-xs bg-white border rounded-lg p-2 mt-2"></p>
+          </div>
+          <div class="bg-slate-900 text-white rounded-xl p-3">
+            <div class="text-xs font-bold opacity-80">📋 COPY KARO • Apni video me paste karo</div>
+            <code id="mTemplate" class="text-sm bg-white text-slate-900 rounded-lg p-3 block mt-2 font-bold leading-relaxed"></code>
+            <button onclick="copyTemplate()" class="mt-3 w-full bg-desi-orange text-white py-2.5 rounded-full font-bold hover:bg-orange-600"><i class="fa-regular fa-copy mr-2"></i>Copy Text</button>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3">
+            <div class="text-xs font-bold">🏷️ Hashtags (YouTube / Insta / FB ke liye)</div>
+            <p id="mTags" class="text-xs text-slate-600 mt-1 leading-relaxed"></p>
+            <button onclick="copyTags()" class="mt-2 text-xs border bg-white px-3 py-1.5 rounded-full font-bold">Copy Hashtags</button>
+          </div>
+        </div>
+        <div class="flex gap-2 mt-5">
+          <button onclick="downloadHook()" class="flex-1 bg-desi-orange text-white py-3 rounded-full font-bold hover:bg-orange-600"><i class="fa-solid fa-download mr-2"></i>Download</button>
+          <button onclick="saveHook()" class="px-4 border-2 border-slate-200 rounded-full font-bold hover:bg-slate-50"><i class="fa-regular fa-bookmark"></i></button>
+          <button onclick="shareWhatsApp(window._currentHook.id)" class="px-4 bg-green-500 text-white rounded-full font-bold hover:bg-green-600"><i class="fa-brands fa-whatsapp"></i></button>
+          <button onclick="copyLink(window._currentHook.id)" class="px-4 border-2 rounded-full font-bold"><i class="fa-solid fa-link"></i></button>
+        </div>
+        <div class="flex gap-2 mt-2">
+          <button onclick="shareWhatsApp(window._currentHook.id)" class="flex-1 bg-green-50 border border-green-200 text-green-700 py-2 rounded-full text-xs font-bold"><i class="fa-brands fa-whatsapp mr-1"></i> Share on WhatsApp</button>
+          <button onclick="showPro()" class="flex-1 bg-amber-50 border border-amber-200 text-amber-700 py-2 rounded-full text-xs font-bold">⭐ Go Pro ₹199</button>
+        </div>
+        <p class="text-[11px] text-slate-500 mt-3 text-center">Free hai! Bas apni awaz / face se dobara banao — seedha repost mat karo.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- How to Modal -->
+<div id="howModal" class="hidden fixed inset-0 z-50">
+  <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="document.getElementById('howModal').classList.add('hidden')"></div>
+  <div class="absolute inset-0 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-[560px] w-full p-6 max-h-[90vh] overflow-y-auto">
+      <h3 class="font-extrabold text-xl">How to Use? • 1 Minute Me Samjho</h3>
+      <div class="space-y-4 mt-4">
+        <div class="flex gap-3"><span class="w-8 h-8 bg-orange-500 text-white rounded-full flex items-center justify-center font-bold shrink-0">1</span><div><b>Filter chuno</b> — Choose Platform (YouTube/Insta/FB), Language, and Region (North/South) from the top. If you are from Dādri, choose North.</div></div>
+        <div class="flex gap-3"><span class="w-8 h-8 bg-green-600 text-white rounded-full flex items-center justify-center font-bold shrink-0">2</span><div><b>Hook par click karo</b> — Watch the first 3 seconds of each video, you will find a Copy Template below.</div></div>
+        <div class="flex gap-3"><span class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold shrink-0">3</span><div><b>Copy → CapCut me paste</b> — Copy the template and paste it at the start of your video, then post!</div></div>
+      </div>
+      <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 mt-5 text-sm"><b>💡 Tip:</b> Use "Very Easy" filter if you don't know editing — you can make it with phone only.</div>
+      <button onclick="document.getElementById('howModal').classList.add('hidden')" class="w-full mt-5 bg-slate-900 text-white py-3 rounded-full font-bold">Got it ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- Submit Modal -->
+<div id="submitModal" class="hidden fixed inset-0 z-50">
+  <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="document.getElementById('submitModal').classList.add('hidden')"></div>
+  <div class="absolute inset-0 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-[520px] w-full p-6">
+      <h3 class="font-bold text-lg">Submit Viral Hook</h3>
+      <p class="text-sm text-slate-600">Paste a YouTube Shorts / Instagram / Facebook link — we will analyze in 2 minutes.</p>
+      <input placeholder="Paste link here..." class="w-full mt-4 border-2 border-slate-200 rounded-xl px-4 py-3 text-sm">
+      <div class="flex gap-2 mt-4">
+        <button onclick="document.getElementById('submitModal').classList.add('hidden'); showToast('Shukriya! 2 minute me analysis ho jayega ✓')" class="flex-1 bg-desi-navy text-white py-3 rounded-full font-bold">Analyze</button>
+        <button onclick="document.getElementById('submitModal').classList.add('hidden')" class="px-6 border-2 rounded-full font-bold">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Pro Modal -->
+<div id="proModal" class="hidden fixed inset-0 z-50">
+  <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="document.getElementById('proModal').classList.add('hidden')"></div>
+  <div class="absolute inset-0 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-[420px] w-full p-6 text-center">
+      <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-green-600 rounded-full flex items-center justify-center text-white text-xl mx-auto">🔓</div>
+      <h3 class="font-black text-xl mt-3">Daily Free Limit Reached</h3>
+      <p class="text-sm text-slate-600 mt-1">You viewed 50 hooks today. Go Pro for unlimited hooks, downloads & early trends.</p>
+      <div class="bg-slate-50 rounded-xl p-3 mt-4 text-left text-sm">
+        <div>✅ Unlimited hooks & downloads</div><div>✅ Early trend alerts (3h before)</div><div>✅ Bhojpuri/Tamil/Telugu translations</div>
+      </div>
+      <div class="flex gap-2 mt-5">
+        <button onclick="openRazorpay()" class="flex-1 bg-desi-orange text-white py-3 rounded-full font-black">Go Pro ₹199/mo — Pay with Razorpay</button>
+        <button onclick="document.getElementById('proModal').classList.add('hidden')" class="px-5 border-2 rounded-full font-bold">Later</button>
+      </div>
+      <p class="text-xs text-slate-500 mt-2">Demo unlocks instantly. For real payments, set <code>RAZORPAY_KEY_ID</code> in Vercel.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Auth Modal -->
+<div id="authModal" class="hidden fixed inset-0 z-50">
+  <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="document.getElementById('authModal').classList.add('hidden')"></div>
+  <div class="absolute inset-0 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-[380px] w-full p-6">
+      <h3 class="font-black text-lg">Login with Mobile • OTP</h3>
+      <p class="text-xs text-slate-600">Best for Bharat — no password needed. Enter mobile, get OTP.</p>
+      <div class="flex gap-2 mt-4">
+        <span class="bg-slate-100 border-2 rounded-xl px-3 py-3 text-sm font-bold">+91</span>
+        <input id="phoneInput" placeholder="98765 43210" maxlength="10" class="flex-1 border-2 border-slate-200 rounded-xl px-3 py-3 text-sm font-bold">
+      </div>
+      <button id="sendOtpBtn" onclick="sendOtp()" class="w-full mt-3 bg-slate-900 text-white py-3 rounded-full font-bold">Send OTP</button>
+      <div id="otpSection" class="hidden">
+        <input id="otpInput" placeholder="Enter OTP (demo: 1234)" maxlength="4" class="w-full mt-3 border-2 border-slate-200 rounded-xl px-3 py-3 text-sm font-bold text-center tracking-widest">
+        <button onclick="verifyOtp()" class="w-full mt-3 bg-green-600 text-white py-3 rounded-full font-bold">Verify & Login</button>
+        <p class="text-xs text-center text-slate-500 mt-2">Demo OTP is <b>1234</b> • For real OTP, set <code>MSG91_AUTH_KEY</code> in Vercel (see README)</p>
+      </div>
+      <button onclick="document.getElementById('authModal').classList.add('hidden')" class="w-full mt-3 text-sm font-bold text-slate-500">Skip for now</button>
+    </div>
+  </div>
+</div>
+
+<!-- Detail modal WhatsApp/share buttons injection handled via JS -->
+
+<!-- AI Hook Generator Modal -->
+<div id="aiModal" class="hidden fixed inset-0 z-50">
+  <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="document.getElementById('aiModal').classList.add('hidden')"></div>
+  <div class="absolute inset-0 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-[580px] w-full p-6 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-start">
+        <div>
+          <h3 class="font-black text-xl flex items-center gap-2"><span class="w-8 h-8 bg-gradient-to-br from-purple-600 to-pink-600 rounded-lg flex items-center justify-center text-white text-sm"><i class="fa-solid fa-wand-magic-sparkles"></i></span> AI Hook Generator</h3>
+          <p class="text-xs text-slate-600 mt-1">Type topic → Get 5 viral hooks instantly. Powered by GPT-4o-mini.</p>
+        </div>
+        <button onclick="document.getElementById('aiModal').classList.add('hidden')" class="w-8 h-8 bg-slate-100 rounded-full flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="grid md:grid-cols-2 gap-3 mt-4">
+        <input id="aiTopic" placeholder="Topic: e.g. 'saree under 500, gym diet, bhojpuri song'" class="md:col-span-2 border-2 border-slate-200 rounded-xl px-3 py-3 text-sm font-medium">
+        <select id="aiLang" class="border-2 rounded-xl px-3 py-3 text-sm font-bold"><option value="Hinglish">Hinglish</option><option value="Hindi">Hindi</option><option value="Bhojpuri">Bhojpuri</option><option value="Tamil">Tamil</option><option value="Telugu">Telugu</option><option value="English">English</option></select>
+        <select id="aiCategory" class="border-2 rounded-xl px-3 py-3 text-sm font-bold"><option>Fashion</option><option>Music</option><option>Dance</option><option>Comedy</option><option>Finance</option><option>Food</option><option>Education</option><option>Fitness</option></select>
+      </div>
+      <button onclick="generateAIHooks()" id="aiBtn" class="w-full mt-4 bg-gradient-to-r from-purple-600 to-pink-600 text-white py-3 rounded-full font-black hover:opacity-90">✨ Generate 5 Hooks</button>
+      <div id="aiResults" class="space-y-2 mt-4 hidden"></div>
+      <p class="text-[11px] text-slate-500 mt-3 text-center">Demo generates locally. For real AI, add OPENAI_API_KEY in Vercel (see README).</p>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-5 py-3 rounded-full text-sm font-bold shadow-xl z-50"></div>
+
+<script>
+const hooks = [
+  {id:1, hook:"Ye 3 galtiyan mat karo warna Instagram kabhi grow nahi hoga!", creator:"@growthwith_rahul", platform:"YouTube", lang:"Hinglish", region:"North", category:"Education", type:"Text", difficulty:"Easy", time:"Today", views:"4.2M", likes:"89K", score:"9.4", thumb:"https://images.unsplash.com/photo-1611224923853-80b023f02d71?w=600&q=80", why:"'3 galtiyan' sunte hi dar lagta hai — log pura video dekhte hain. Students aur naye creators ke liye sabse zyada kaam karta hai.", tip:"💡 Aap bhi: 'Ye 3 galtiyan mat karo warna [aapka topic] fail ho jayega!'", template:"Ye 3 galtiyan mat karo warna [YOUR NICHE] kabhi [RESULT] nahi hoga!", tags:"#instagramgrowth #contentcreator #reelstips #hinditips #creatortips"},
+  {id:2, hook:"POV: Sharma ji ka ladka finally shaadi se wapas aaya 😭", creator:"@desi_comedy_hub", platform:"Instagram", lang:"Hindi", region:"North", category:"Comedy", type:"Transition", difficulty:"Medium", time:"Week", views:"2.7M", likes:"342K", score:"9.2", thumb:"https://images.unsplash.com/photo-1516450360452-9312abbf6f7e?w=600&q=80", why:"Har ghar me Sharma ji ka ladka hota hai — isliye sab relate karte hain. Dhol ki beat par transition lagao.", tip:"💡 Aap bhi: POV: [Family member] finally [situation] se aaya 😭", template:"POV: [Relatable Indian family character] finally [situation] 😭", tags:"#pov #desicomedy #indianfamily #relatable #comedyreels"},
+  {id:3, hook:"Mummy ne yeh 1 hack bataya, 10 minute me khana ready! 🤯", creator:"@cookwithnisha", platform:"Facebook", lang:"Hinglish", region:"North", category:"Food", type:"Spoken", difficulty:"Easy", time:"Today", views:"1.9M", likes:"67K", score:"9.0", thumb:"https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&q=80", why:"Mummy ki baat sab mante hain + '10 minute' sunke sab click karte hain. Facebook par mummy log 4x zyada share karti hain.", tip:"💡 Aap bhi: Mummy/Papa ne ye 1 hack bataya, [TIME] me [KAAM] ho gaya!", template:"Mummy ne yeh 1 hack bataya, [TIME] me [RESULT] ready!", tags:"#cookinghacks #indianfood #mummyhack #foodreels #kitchenhacks"},
+  {id:4, hook:"Wait for it... is saree ka price sunke shock ho jaoge 😱", creator:"@saree_saga", platform:"Instagram", lang:"Hinglish", region:"West", category:"Fashion", type:"Text", difficulty:"Easy", time:"Today", views:"3.1M", likes:"124K", score:"9.3", thumb:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?w=600&q=80", why:"'Wait for it' bolne se log rukte hain, price shock se save karte hain. Ladies DM me link mangti hain.", tip:"💡 Aap bhi: Wait for it... is [PRODUCT] ka price sunke shock ho jaoge 😱", template:"Wait for it... is [PRODUCT] ka price sunke shock ho jaoge 😱", tags:"#saree #indianfashion #affordablefashion #meeshofinds #sareelove"},
+  {id:5, hook:"₹500 se ₹50000 kaise banaye? Ye app abhi delete mat karna", creator:"@financewalebhaiya", platform:"YouTube", lang:"Hinglish", region:"North", category:"Finance", type:"Text", difficulty:"Easy", time:"Week", views:"5.6M", likes:"210K", score:"9.6", thumb:"https://images.unsplash.com/photo-1553729459-efe14ef6055d?w=600&q=80", why:"Bada paisa + 'delete mat karna' bolne se curiosity badhti hai. Tier 2/3 sheher me sabse viral.", tip:"💡 Aap bhi: ₹[CHOTA] se ₹[BADA] kaise banaye? Ye [CHE EZ] delete mat karna", template:"₹[SMALL] se ₹[BIG] kaise banaye? Ye [THING] abhi delete mat karna", tags:"#finance #paise #stockmarket #sip #indianfinance"},
+  {id:6, hook:"Nagpur ke luxury homes ke liye premium sofa 🔥 Royal look", creator:"@furniture_mahal", platform:"Facebook", lang:"Hindi", region:"Central", category:"Business", type:"Text", difficulty:"Easy", time:"Month", views:"36K", likes:"2.1K", score:"7.8", thumb:"https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80", why:"City ka naam pehle bolo — Facebook local logo ko hi dikhata hai. Dukaan walo ke liye best.", tip:"💡 Aap bhi: [Aapke SHEHER] ke [LOG] ke liye [PRODUCT] 🔥", template:"[CITY] ke [AUDIENCE] ke liye [PRODUCT] 🔥 [BENEFIT]", tags:"#nagpur #furniture #sofa #luxuryhomes #localbusiness"},
+  {id:7, hook:"Dekho gym wale ye baat kabhi nahi batayenge 🤫", creator:"@fitbharat", platform:"YouTube", lang:"Hindi", region:"North", category:"Fitness", type:"Spoken", difficulty:"Easy", time:"Week", views:"2.2M", likes:"98K", score:"8.9", thumb:"https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80", why:"'Gym wale nahi batayenge' sunke lagta hai secret hai — beginners pura dekhte hain.", tip:"💡 Aap bhi: Dekho [EXPERT] ye baat kabhi nahi batayenge 🤫", template:"Dekho [AUTHORITY] ye baat kabhi nahi batayenge 🤫", tags:"#fitness #gymtips #fatloss #desifitness #workout"},
+  {id:8, hook:"Bhai ye transition dekho 🤭 Nail artist ka kamaal!", creator:"@ken_nail_artist", platform:"Instagram", lang:"Hinglish", region:"West", category:"Fashion", type:"Transition", difficulty:"Pro", time:"Week", views:"147K", likes:"10K", score:"8.2", thumb:"https://images.unsplash.com/photo-1604654894610-df63bc536371?w=600&q=80", why:"1 second me nail ka jadoo — ladkiyan baar baar dekhti hain. Instagram ko transition pasand hai.", tip:"💡 Aap bhi: Bhai ye transition dekho 🤭 [Aapka skill] ka kamaal!", template:"Bhai ye transition dekho 🤭 [YOUR SKILL] ka kamaal!", tags:"#nailart #transition #nailartist #beauty #reeltransition"},
+  {id:9, hook:"Board Exams me 95% laane wala ye trick koi nahi batata", creator:"@padhaku.bhai", platform:"YouTube", lang:"Hinglish", region:"North", category:"Education", type:"Text", difficulty:"Easy", time:"Month", views:"1.8M", likes:"54K", score:"8.8", thumb:"https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&q=80", why:"95% + secret = sab students darte hain, FOMO me click karte hain. Jan-Feb me sabse viral.", tip:"💡 Aap bhi: [EXAM] me [MARKS] laane wala ye trick koi nahi batata", template:"[EXAM] me [MARKS] laane wala ye trick koi nahi batata", tags:"#boardexams #studyhacks #95percent #cbse #studytips"},
+  {id:10, hook:"Bengaluru traffic me ye auto wale ne dil jeet liya ❤️", creator:"@namma_bengaluru", platform:"Facebook", lang:"Hindi", region:"South", category:"Comedy", type:"Spoken", difficulty:"Easy", time:"Week", views:"890K", likes:"45K", score:"8.5", thumb:"https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=600&q=80", why:"Sheher ka naam + emotional story — Facebook par share sabse zyada hota hai.", tip:"💡 Aap bhi: [CITY] [JAGAH] me ye [INSAN] ne dil jeet liya ❤️", template:"[CITY] [SITUATION] me ye [PERSON] ne dil jeet liya ❤️", tags:"#bengaluru #nammabengaluru #autowala #emotional #facebookreels"},
+  {id:11, hook:"Telugu ammai chusinappudu... Wait for twist 😂", creator:"@telugu_masti", platform:"Instagram", lang:"Telugu", region:"South", category:"Comedy", type:"Transition", difficulty:"Medium", time:"Today", views:"1.4M", likes:"78K", score:"8.7", thumb:"https://images.unsplash.com/photo-1531427186611-ecfd6d936c79?w=600&q=80", why:"Telugu me 'ammai' bolte hi youth rukta hai, twist ke liye wait karta hai.", tip:"💡 Aap bhi: [Telugu line]... Wait for twist 😂", template:"[Regional phrase]... Wait for twist 😂", tags:"#telugu #telugureels #comedy #twist #tollywood"},
+  {id:12, hook:"Chennai ponnu solradhu kettukonga 😎 | Tamil trend", creator:"@chennai_vibes", platform:"YouTube", lang:"Tamil", region:"South", category:"Comedy", type:"Text", difficulty:"Easy", time:"Today", views:"670K", likes:"34K", score:"8.3", thumb:"https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=600&q=80", why:"Tamil me likhne se Tamil Nadu me 2x zyada log dekhte hain. 'Kettukonga' = suno!", tip:"💡 Aap bhi: [CITY] ponnu solradhu kettukonga 😎", template:"[CITY] [PERSON] solradhu kettukonga 😎", tags:"#tamil #chennai #tamilreels #tamiltrend #ponnu"},
+  {id:13, hook:"Marathi mulgi cha look - sadi me bomb lag rahi hai 🔥", creator:"@marathi_tadka", platform:"Instagram", lang:"Marathi", region:"West", category:"Fashion", type:"Text", difficulty:"Easy", time:"Week", views:"920K", likes:"88K", score:"8.6", thumb:"https://images.unsplash.com/photo-1488426862026-3ee34e9830d9?w=600&q=80", why:"Marathi bolne se Maharashtra ke log comment karte hain 'Khup sundar' — engagement badhta hai.", tip:"💡 Aap bhi: [Region] mulgi cha look - [OUTFIT] me bomb 🔥", template:"[Regional] mulgi cha look - [OUTFIT] me bomb lag rahi hai 🔥", tags:"#marathi #sareelook #marathimulgi #fashionreels"},
+  {id:14, hook:"1 din me 10k followers? Ye reel dekho pura!", creator:"@insta_growth_hindi", platform:"Facebook", lang:"Hindi", region:"North", category:"Education", type:"Text", difficulty:"Easy", time:"Today", views:"2.4M", likes:"112K", score:"9.1", thumb:"https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=600&q=80", why:"'1 din me 10k' bada wada + 'pura dekho' bolne se log end tak dekhte hain.", tip:"💡 Aap bhi: 1 din me [NUMBER] followers? Ye reel pura dekho!", template:"1 din me [NUMBER] followers? Ye reel dekho pura!", tags:"#instagramgrowth #followers #reelviral #growthhack"},
+  {id:15, hook:"Pune me monsoon ka asli maza yahi hai ⛈️🍃 Wait for it", creator:"@konkuunal", platform:"YouTube", lang:"Hinglish", region:"West", category:"Comedy", type:"Transition", difficulty:"Medium", time:"Month", views:"107K", likes:"8K", score:"8.0", thumb:"https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=600&q=80", why:"Pune + monsoon + wait — June-Sept me Maharashtra me sabse viral rehta hai.", tip:"💡 Aap bhi: [CITY] me [SEASON] ka asli maza yahi hai ⛈️ Wait", template:"[CITY] me [SEASON] ka asli maza yahi hai ⛈️ Wait for it", tags:"#pune #monsoon #maharashtra #rain #travel"},
+  {id:16, hook:"Shaadi ka budget tight? Ye 3 lehenga under 5k 😍", creator:"@shaadi_wala", platform:"Instagram", lang:"Hinglish", region:"North", category:"Fashion", type:"Text", difficulty:"Easy", time:"Today", views:"1.1M", likes:"56K", score:"8.9", thumb:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&q=80", why:"Shaadi + 'under 5k' sunke middle-class dulhan turant save karti hai. Save 12%+.", tip:"💡 Aap bhi: Shaadi ka budget tight? Ye [NUMBER] [PRODUCT] under [PRICE] 😍", template:"Shaadi ka budget tight? Ye [NUMBER] [PRODUCT] under [PRICE] 😍", tags:"#shaadi #lehenga #budgetfashion #indianwedding #meesho"},
+  {id:17, hook:"Dilli ki sardi me ye chai wala bana star ☕🔥", creator:"@dilli_food", platform:"Facebook", lang:"Hindi", region:"North", category:"Food", type:"Spoken", difficulty:"Easy", time:"Week", views:"1.3M", likes:"62K", score:"8.9", thumb:"https://images.unsplash.com/photo-1571934811356-5cc061b6821f?w=600&q=80", why:"Dilli + sardi + chai = North ka emotion. Facebook par local food viral hota hai.", tip:"💡 Aap bhi: [CITY] ki [SEASON] me ye [PERSON] bana star", template:"[CITY] ki [SEASON] me ye [PERSON] bana star ☕", tags:"#delhi #chai #dillifood #streetfood #winter"},
+  {id:18, hook:"Gujarati thali me ye item miss kiya to pachtaoge! 😋", creator:"@gujju_foodie", platform:"YouTube", lang:"Gujarati", region:"West", category:"Food", type:"Text", difficulty:"Easy", time:"Today", views:"780K", likes:"41K", score:"8.4", thumb:"https://images.unsplash.com/photo-1567337710282-00832b415979?w=600&q=80", why:"Gujarati thali + FOMO ('pachtaoge') — Gujarat me share rate bahut high.", tip:"💡 Aap bhi: [THALI] me ye item miss kiya to pachtaoge!", template:"[LOCAL FOOD] me ye item miss kiya to pachtaoge! 😋", tags:"#gujarati #thali #gujjufood #foodreels"},
+  {id:19, hook:"Punjab di kudi da swag — suit me aag 🔥", creator:"@punjabi_swag", platform:"Instagram", lang:"Punjabi", region:"North", category:"Fashion", type:"Transition", difficulty:"Medium", time:"Today", views:"1.6M", likes:"98K", score:"9.0", thumb:"https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=600&q=80", why:"Punjabi + swag + suit — Punjab/Haryana me ladkiyan isko 3x zyada save karti hain.", tip:"💡 Aap bhi: Punjab di kudi da swag — [OUTFIT] me aag 🔥", template:"Punjab di kudi da swag — [OUTFIT] me aag 🔥", tags:"#punjabi #suit #punjabikudi #fashion #reels"},
+  {id:20, hook:"Kolkata ke is college me ye kya hua? 😳", creator:"@kolkata_diaries", platform:"Facebook", lang:"Bengali", region:"East", category:"Education", type:"Text", difficulty:"Easy", time:"Week", views:"540K", likes:"28K", score:"8.1", thumb:"https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=600&q=80", why:"Kolkata + college + shock — East ke students sabse zyada comment karte hain.", tip:"💡 Aap bhi: [CITY] ke is [PLACE] me ye kya hua? 😳", template:"[CITY] ke is [PLACE] me ye kya hua? 😳", tags:"#kolkata #college #bengali #campus #reels"},
+  {id:21, hook:"Are la la! Patna ke launda ka dance dekhla 😎🔥", creator:"@bhojpuri_swag", platform:"Instagram", lang:"Bhojpuri", region:"East", category:"Dance", type:"Transition", difficulty:"Easy", time:"Today", views:"3.8M", likes:"245K", score:"9.5", thumb:"https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?w=600&q=80", why:"Bhojpuri + 'Are la la' is instant hook for UP/Bihar. Desi dance + dhoti/kurta look gets 5x shares on Facebook/YouTube.", tip:"💡 Try: Are la la! [CITY] ke launda/laundi ka [TALENT] dekhla 😎", template:"Are la la! [CITY] ke launda ka dance dekhla 😎🔥", tags:"#bhojpuri #patna #bihar #bhojpurireels #dance #desidance"},
+  {id:22, hook:"Ka ho Bhojpuri me gana gawla ta viral ho jayela? 🎤", creator:"@bihari_singer", platform:"YouTube", lang:"Bhojpuri", region:"East", category:"Music", type:"Spoken", difficulty:"Easy", time:"Today", views:"2.1M", likes:"112K", score:"9.2", thumb:"https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&q=80", why:"Bhojpuri music hook — question in pure Bhojpuri stops scroll for 50M+ speakers. Singing in first 1 sec retains 80%+.", tip:"💡 Try: Ka ho [LANGUAGE] me [SKILL] karla ta viral ho jayela?", template:"Ka ho Bhojpuri me gana gawla ta viral ho jayela? 🎤", tags:"#bhojpurisong #bihar #bhojpurimusic #folk #viral"},
+  {id:23, hook:"This Bhojpuri beat drop = GOOSEBUMPS 😳🎵 Wait for it", creator:"@music_bihar", platform:"Instagram", lang:"Bhojpuri", region:"East", category:"Music", type:"Transition", difficulty:"Medium", time:"Week", views:"1.9M", likes:"98K", score:"8.9", thumb:"https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&q=80", why:"Music + Bhojpuri dholak beat drop. English + Bhojpuri mix works for NRI Bihari audience + young UP/Bihar.", tip:"💡 Try: This [REGIONAL] beat drop = GOOSEBUMPS 😳 Wait for it", template:"This Bhojpuri beat drop = GOOSEBUMPS 😳🎵 Wait for it", tags:"#bhojpuribeat #music #bihar #beatdrop #reels"},
+  {id:24, hook:"Nagpur ki chori ka trending dance — 1 take me 🔥💃", creator:"@nagpur_dance_queen", platform:"YouTube", lang:"Hindi", region:"Central", category:"Dance", type:"Transition", difficulty:"Medium", time:"Today", views:"2.8M", likes:"156K", score:"9.3", thumb:"https://images.unsplash.com/photo-1547153760-18fc86324498?w=600&q=80", why:"City + 'chori' + '1 take me' — Central India dance hooks love local girl + no-cut authenticity.", tip:"💡 Try: [CITY] ki chori ka trending dance — 1 take me 🔥", template:"[CITY] ki chori ka trending dance — 1 take me 🔥💃", tags:"#nagpur #dance #trendingdance #centralindia #1take"},
+  {id:25, hook:"Punjabi song ka hook — pehle 3 sec me hi nachoge! 🕺", creator:"@punjab_beats", platform:"Facebook", lang:"Punjabi", region:"North", category:"Music", type:"Spoken", difficulty:"Easy", time:"Week", views:"1.4M", likes:"78K", score:"8.7", thumb:"https://images.unsplash.com/photo-1506152983158-b4a74a01c721?w=600&q=80", why:"Punjabi music is #1 for dance retention. 'Pehel 3 sec me hi nachoge' is promise + challenge.", tip:"💡 Try: [LANGUAGE] song ka hook — pehle 3 sec me hi nachoge! 🕺", template:"Punjabi song ka hook — pehle 3 sec me hi nachoge! 🕺", tags:"#punjabi #bhangra #punjabisong #music #dance"},
+  {id:26, hook:"Mumbai local me ye dance hua viral — sab dekh rahe hain 😱", creator:"@mumbai_dancers", platform:"Instagram", lang:"Hinglish", region:"West", category:"Dance", type:"Transition", difficulty:"Easy", time:"Today", views:"4.5M", likes:"312K", score:"9.6", thumb:"https://images.unsplash.com/photo-1535525153412-5a42439a210d?w=600&q=80", why:"Mumbai local = relatable for 7M daily commuters. Crowd + dance = curiosity + share.", tip:"💡 Try: [PUBLIC PLACE] me ye dance hua viral — sab dekh rahe hain 😱", template:"Mumbai local me ye dance hua viral — sab dekh rahe hain 😱", tags:"#mumbai #localtrain #dance #viral #mumbaidance"},
+];
+
+const hookTranslations = {
+  "1": {
+    "hi": "ये 3 गलतियां मत करो वरना Instagram कभी ग्रो नहीं होगा!",
+    "bho": "ई 3 गलती मत करीं ना त Instagram कबो ग्रो ना होई!",
+    "ta": "இந்த 3 தவறுகளை செய்யாதீர்கள் இல்லையெனில் Instagram வளராது!",
+    "te": "ఈ 3 తప్పులు చేయకండి లేకపోతే Instagram పెరగదు!"
+  },
+  "2": {
+    "hi": "POV: शर्मा जी का लड़का आखिर शादी से वापस आया 😭",
+    "bho": "POV: शर्मा जी के लइका आखिर शादी से लवट आइल 😭",
+    "ta": "POV: சர்மா ஜி பையன் இறுதியாக திருமணத்திலிருந்து திரும்பினான் 😭",
+    "te": "POV: శర్మ గారి అబ్బాయి చివరకు పెళ్లి నుండి తిరిగి వచ్చాడు 😭"
+  },
+  "4": {
+    "hi": "रुको... इस साड़ी का प्राइस सुनकर शॉक हो जाओगे 😱",
+    "bho": "रुकीं... एह साड़ी के दाम सुन के शॉक हो जाइब 😱",
+    "ta": "காத்திருங்கள்... இந்த சேலையின் விலையை கேட்டு அதிர்ச்சி அடைவீர்கள் 😱",
+    "te": "ఆగండి... ఈ చీర ధర విని షాక్ అవుతారు 😱"
+  },
+  "5": {
+    "hi": "₹500 से ₹50000 कैसे बनाएं? ये ऐप अभी डिलीट मत करना",
+    "bho": "₹500 से ₹50000 कइसे बनाईं? ई ऐप अभी डिलीट मत करीं",
+    "ta": "₹500 இலிருந்து ₹50000 எப்படி சம்பாதிப்பது? இந்த ஆப்பை இப்போது டெலீட் செய்யாதீர்கள்",
+    "te": "₹500 నుండి ₹50000 ఎలా సంపాదించాలి? ఈ యాప్‌ను ఇప్పుడు డిలీట్ చేయకండి"
+  },
+  "11": {
+    "hi": "तेलुगु लड़की को देखा तो... ट्विस्ट का इंतजार करो 😂",
+    "bho": "तेलुगु लड़की देखला पर... ट्विस्ट खातिर रुकीं 😂",
+    "ta": "தெலுங்கு பெண்ணை பார்த்தபோது... ட்விஸ்டுக்காக காத்திருங்கள் 😂",
+    "te": "తెలుగు అమ్మాయిని చూసినప్పుడు... ట్విస్ట్ కోసం వేచి ఉండండి 😂"
+  },
+  "12": {
+    "hi": "चेन्नई की लड़की कह रही है सुनो 😎",
+    "bho": "चेन्नई के लइकी कहतिया सुनीं 😎",
+    "ta": "சென்னை பொண்ணு சொல்றத கேளுங்க 😎",
+    "te": "చెన్నై అమ్మాయి చెబుతోంది వినండి 😎"
+  },
+  "13": {
+    "hi": "मराठी लड़की का लुक - साड़ी में बम लग रही है 🔥",
+    "bho": "मराठी लइकी के लुक - साड़ी में बम लागतिया 🔥",
+    "ta": "மராத்தி பெண்ணின் தோற்றம் - சேலையில் அசத்தல் 🔥",
+    "te": "మరాఠీ అమ్మాయి లుక్ - చీరలో అదిరిపోతోంది 🔥"
+  },
+  "16": {
+    "hi": "शादी का बजट टाइट है? ये 3 लहंगे 5000 के अंदर 😍",
+    "bho": "शादी के बजट टाइट बा? ई 3 लहंगा 5000 के अंदर 😍",
+    "ta": "திருமண பட்ஜெட் குறைவா? இந்த 3 லெஹங்கா 5000க்குள் 😍",
+    "te": "పెళ్లి బడ్జెట్ తక్కువా? ఈ 3 లెహంగాలు 5000 లోపు 😍"
+  },
+  "21": {
+    "hi": "अरे ला ला! पटना के लड़के का डांस देखो 😎🔥",
+    "bho": "अरे ला ला! पटना के लइका के नाच देखला 😎🔥",
+    "ta": "அரே லா லா! பாட்னா பையனின் நடனத்தை பாருங்கள் 😎🔥",
+    "te": "అరే లా లా! పాట్నా అబ్బాయి డాన్స్ చూడండి 😎🔥"
+  },
+  "22": {
+    "hi": "का हो भोजपुरी में गाना गावला त वायरल हो जाईला? 🎤",
+    "bho": "का हो भोजपुरी में गाना गवला त वायरल हो जाइला? 🎤",
+    "ta": "போஜ்புரியில் பாடினால் வைரல் ஆகுமா? 🎤",
+    "te": "భోజ్‌పురిలో పాడితే వైరల్ అవుతుందా? 🎤"
+  },
+  "24": {
+    "hi": "नागपुर की छोरी का ट्रेंडिंग डांस — 1 टेक में 🔥💃",
+    "bho": "नागपुर के छोरी के ट्रेंडिंग नाच — 1 टेक में 🔥💃",
+    "ta": "நாக்பூர் பெண்ணின் ட்ரெண்டிங் நடனம் — 1 டேக்கில் 🔥💃",
+    "te": "నాగ్‌పూర్ అమ్మాయి ట్రెండింగ్ డాన్స్ — 1 టేక్‌లో 🔥💃"
+  },
+  "26": {
+    "hi": "मुंबई लोकल में ये डांस वायरल हुआ — सब देख रहे हैं 😱",
+    "bho": "मुंबई लोकल में ई नाच वायरल भइल — सब देखत बा 😱",
+    "ta": "மும்பை லோக்கலில் இந்த நடனம் வைரல் — எல்லோரும் பார்க்கிறார்கள் 😱",
+    "te": "ముంబై లోకల్‌లో ఈ డాన్స్ వైరల్ — అందరూ చూస్తున్నారు 😱"
+  }
+};
+let currentLangUi = 'en';
+let filters = {platform:'all', lang:'all', region:'all', category:'all', type:'all', difficulty:'all', time:'all'};
+let visible = 12;
+let searchQ = '';
+
+const translations = {
+  en: {
+    hero_badge: "Live: Today's Most Viral Hooks",
+    hero1: "Go Viral in", hero2: "3 Seconds", hero3: "For YouTube • Instagram • Facebook",
+    hero_desc: "No complex editing needed! Just <b>find today's viral hook, copy it, and use it</b> in your video. Every hook is only the first 3 seconds.",
+    step1: "1. Browse", step1_sub: "Pick viral hook", step2: "2. Copy", step2_sub: "Copy text", step3: "3. Post", step3_sub: "Grow views",
+    search_label: "🔍 SEARCH HOOKS", search_btn: "Search", try: "Try:",
+    filter_platform: "<span data-t="filter_platform">1️⃣ WHERE TO POST? • Platform</span>", filter_lang: "<span data-t="filter_lang">2️⃣ CHOOSE LANGUAGE</span>", filter_lang_sub: "<span data-t="filter_lang_sub">Which language do you create videos in?</span>",
+    filter_region: "<span data-t="filter_region">3️⃣ 📍 REGION / STATE • Who will watch?</span>", filter_region_desc: "<span data-t="filter_region_desc">If you create for a local shop or city, choose a region — locals will see it more.</span>",
+    filter_topic: "<span data-t="filter_topic">4️⃣ WHAT IS THE TOPIC? • Category</span>",
+    more_btn: "<span data-t="more_btn">More Filters (Ease / Time / Style) • 3 more</span>", less_btn: "<span data-t="less_btn">Show Less ▲</span>",
+    filter_style: "🎬 VIDEO STYLE • Hook Type", filter_style_sub: "How to start?",
+    filter_ease: "⭐ HOW EASY TO MAKE? • Difficulty", filter_ease_sub: "Can you make on phone?",
+    filter_time: "<span data-t="filter_time">⏰ WHEN IS IT TRENDING? • Time</span>",
+    lib_title: "Viral Hooks Library", lib_sub: "<span data-t="lib_sub">Choose the best hook with filters below • New trends every 3 hours</span>",
+    sort_label: "Sort:", tips_title: "<span data-t="tips_title">How to Go Viral From Home? • 3 Tips</span>",
+    tip1_t: "<span data-t="tip1_t">Only Change First 3 Seconds</span>", tip1_d: "<span data-t="tip1_d">Keep the full video same, just copy the opening text/hook from Hookstar. Views will grow 3x.</span>",
+    tip2_t: "<span data-t="tip2_t">Use Your City Name</span>", tip2_d: "\"Delhi boys...\" \"Nagpur saree...\" — Facebook shows local hooks 5x more.",
+    tip3_t: "<span data-t="tip3_t">Phone is Enough</span>", tip3_d: "Choose \"Very Easy\" filter — no laptop needed, make it with CapCut / VN app only.",
+    footer_note: "<span data-t="footer_note">Not affiliated with YouTube, Instagram or Facebook — for inspiration only. Copy and make it in your own voice.</span>"
+  },
+  hi: {
+    hero_badge: "लाइव: आज के सबसे वायरल हुक्स",
+    hero1: "3 सेकंड में", hero2: "वीडियो वायरल करो", hero3: "YouTube • Instagram • Facebook के लिए",
+    hero_desc: "कोई एडिटिंग नहीं चाहिए! बस <b>आज का वायरल हुक देखो, कॉपी करो और अपनी वीडियो में लगाओ</b> — सिर्फ पहले 3 सेकंड।",
+    step1: "1. देखो", step1_sub: "वायरल हुक चुनो", step2: "2. कॉपी करो", step2_sub: "टेक्स्ट कॉपी करो", step3: "3. पोस्ट करो", step3_sub: "व्यूज बढ़ाओ",
+    search_label: "🔍 खोजो", search_btn: "ढूंढो", try: "ट्राई करो:",
+    filter_platform: "1️⃣ कहाँ पोस्ट करना है? • प्लेटफॉर्म", filter_lang: "2️⃣ भाषा चुनो", filter_lang_sub: "आप किस भाषा में वीडियो बनाते हो?",
+    filter_region: "3️⃣ 📍 क्षेत्र / राज्य • कौन देखेगा?", filter_region_desc: "अगर आप लोकल दुकान या शहर के लिए बनाते हो तो क्षेत्र चुनो — लोकल लोग ज़्यादा देखेंगे।",
+    filter_topic: "4️⃣ टॉपिक क्या है? • कैटेगरी",
+    more_btn: "और फिल्टर्स देखो (आसान / समय / स्टाइल) • 3 और", less_btn: "कम दिखाओ ▲",
+    filter_style: "🎬 वीडियो स्टाइल • हुक प्रकार", filter_style_sub: "कैसे शुरू करना है?",
+    filter_ease: "⭐ कितना आसान है? • कठिनाई", filter_ease_sub: "क्या फोन से बन सकता है?",
+    filter_time: "⏰ कब ट्रेंड कर रहा है? • समय",
+    lib_title: "वायरल हुक्स लाइब्रेरी", lib_sub: "नीचे फिल्टर से अपना बेस्ट हुक चुनो • हर 3 घंटे में नया ट्रेंड",
+    sort_label: "क्रमबद्★:", tips_title: "घर बैठे वायरल कैसे हों? • 3 टिप्स",
+    tip1_t: "सिर्फ पहले 3 सेकंड बदलो", tip1_d: "पूरी वीडियो वही रखो, सिर्फ शुरुआत का हुक Hookstar से कॉपी करो। व्यूज 3x बढ़ेंगे।",
+    tip2_t: "अपने शहर का नाम लो", tip2_d: "\"दिल्ली के लड़के...\" \"नागपुर की साड़ी...\" — फेसबुक लोकल हुक को 5x ज़्यादा दिखाता है।",
+    tip3_t: "फोन ही काफी है", tip3_d: "\"बिल्कुल आसान\" फिल्टर चुनो — बिना लैपटॉप, सिर्फ CapCut / VN से बनाओ।",
+    footer_note: "YouTube, Instagram, Facebook से अलग — सिर्फ प्रेरणा के लिए। कॉपी करो और अपनी आवाज़ में बनाओ।"
+  },
+  bho: {
+    hero_badge: "लाइव: आज के सबसे वायरल हुक",
+    hero1: "3 सेकंड में", hero2: "वीडियो वायरल करीं", hero3: "YouTube • Instagram • Facebook खातिर",
+    hero_desc: "कुछ संपादन ना चाहीं! बस <b>आज के वायरल हुक देखीं, कॉपी करीं अउर अपना वीडियो में लगाईं</b> — खाली पहिला 3 सेकंड।",
+    step1: "1. देखीं", step1_sub: "हुक चुनीं", step2: "2. कॉपी करीं", step2_sub: "टेक्स्ट कॉपी करीं", step3: "3. पोस्ट करीं", step3_sub: "व्यू बढ़ाईं",
+    search_label: "🔍 खोजीं", search_btn: "खोजीं", try: "कोशिश करीं:",
+    filter_platform: "1️⃣ कहाँ पोस्ट करे के बा? • प्लेटफॉर्म", filter_lang: "2️⃣ भाषा चुनीं", filter_lang_sub: "रउआ केहू भाषा में वीडियो बनाईं?",
+    filter_region: "3️⃣ 📍 क्षेत्र / राज्य • के देखी?", filter_region_desc: "अगर लोकल दुकान खातिर बनाईं त क्षेत्र चुनीं — लोकल लोग जादे देखिहें।",
+    filter_topic: "4️⃣ विषय का बा? • कैटेगरी",
+    more_btn: "और फिल्टर देखीं • 3 गो और", less_btn: "कम देखाईं ▲",
+    filter_style: "🎬 वीडियो स्टाइल", filter_style_sub: "कइसे शुरू करे के बा?",
+    filter_ease: "⭐ केतना आसान बा?", filter_ease_sub: "फोन से बन जाई?",
+    filter_time: "⏰ कब ट्रेंड होता? • समय",
+    lib_title: "वायरल हुक लाइब्रेरी", lib_sub: "फिल्टर से आपन बेस्ट हुक चुनीं • हर 3 घंटा नया ट्रेंड",
+    sort_label: "क्रम:", tips_title: "घर बइठे वायरल कइसे होखल जाला? • 3 टिप्स",
+    tip1_t: "खाली पहिला 3 सेकंड बदलीं", tip1_d: "पूरा वीडियो उहे राखीं, खाली शुरुआत के हुक कॉपी करीं।",
+    tip2_t: "अपना शहर के नाम लीं", tip2_d: "\"पटना के लइका...\" — फेसबुक लोकल के 5x जादे देखावेला।",
+    tip3_t: "फोन ही काफी बा", tip3_d: "\"बहुत आसान\" फिल्टर चुनीं — बिना लैपटॉप।",
+    footer_note: "YouTube, Instagram, Facebook से अलग — खाली प्रेरणा खातिर।"
+  },
+  ta: {
+    hero_badge: "நேரலை: இன்றைய வைரல் ஹூக்குகள்",
+    hero1: "3 வினாடியில்", hero2: "வைரலாகுங்கள்", hero3: "YouTube • Instagram • Facebook க்கு",
+    hero_desc: "எடிட்டிங் தேவையில்லை! <b>இன்றைய வைரல் ஹூக்கை கண்டுபிடித்து காப்பி செய்யுங்கள்</b> — முதல் 3 வினாடிகள் மட்டும்.",
+    step1: "1. பார்க்க", step1_sub: "ஹூக் தேர்வு", step2: "2. காப்பி", step2_sub: "உரையை காப்பி", step3: "3. பதிவு", step3_sub: "பார்வைகள்",
+    search_label: "🔍 தேடுக", search_btn: "தேடுக", try: "முயற்சி:",
+    filter_platform: "1️⃣ எங்கு பதிவிட வேண்டும்? • தளம்", filter_lang: "2️⃣ மொழியை தேர்வு செய்க", filter_lang_sub: "நீங்கள் எந்த மொழியில் வீடியோ செய்கிறீர்கள்?",
+    filter_region: "3️⃣ 📍 பகுதி / மாநிலம் • யார் பார்ப்பார்கள்?", filter_region_desc: "உள்ளூர் கடைக்கு வீடியோ செய்தால் பகுதியை தேர்வு செய்க — உள்ளூர்வாசிகள் அதிகம் பார்ப்பார்கள்.",
+    filter_topic: "4️⃣ தலைப்பு என்ன? • வகை",
+    more_btn: "மேலும் வடிப்பான்கள் • 3", less_btn: "குறைவாக காட்டு ▲",
+    filter_style: "🎬 வீடியோ பாணி", filter_style_sub: "எப்படி தொடங்குவது?",
+    filter_ease: "⭐ எவ்வளவு எளிது?", filter_ease_sub: "போனில் செய்ய முடியுமா?",
+    filter_time: "⏰ எப்போது ட்ரெண்டிங்?",
+    lib_title: "வைரல் ஹூக்ஸ் நூலகம்", lib_sub: "கீழே உள்ள வடிப்பான்களுடன் சிறந்த ஹூக்கை தேர்வு செய்க • ஒவ்வொரு 3 மணி நேரத்திற்கும் புதிய ட்ரெண்ட்",
+    sort_label: "வரிசை:", tips_title: "வீட்டிலிருந்து வைரல் ஆவது எப்படி? • 3 குறிப்புகள்",
+    tip1_t: "முதல் 3 வினாடிகளை மட்டும் மாற்றுங்கள்", tip1_d: "முழு வீடியோவையும் அப்படியே வைக்கவும், தொடக்க ஹூக்கை மட்டும் நகலெடுக்கவும்.",
+    tip2_t: "உங்கள் நகரத்தின் பெயரைப் பயன்படுத்துங்கள்", tip2_d: "\"சென்னை பெண்கள்...\" — Facebook உள்ளூர் ஹூக்குகளை 5x அதிகம் காட்டுகிறது.",
+    tip3_t: "போன் போதும்", tip3_d: "\"மிகவும் எளிதானது\" வடிப்பானைத் தேர்வு செய்க — லேப்டாப் தேவையில்லை.",
+    footer_note: "YouTube, Instagram, Facebook உடன் தொடர்பில்லை — உத்வேகத்திற்கு மட்டும்."
+  },
+  te: {
+    hero_badge: "లైవ్: నేటి వైరల్ హుక్స్",
+    hero1: "3 సెకన్లలో", hero2: "వైరల్ అవ్వండి", hero3: "YouTube • Instagram • Facebook కోసం",
+    hero_desc: "ఎడిటింగ్ అవసరం లేదు! <b>నేటి వైరల్ హుక్‌ను కాపీ చేయండి</b> — మొదటి 3 సెకన్లు మాత్రమే.",
+    step1: "1. చూడండి", step1_sub: "హుక్ ఎంచుకోండి", step2: "2. కాపీ", step2_sub: "టెక్స్ట్ కాపీ", step3: "3. పోస్ట్", step3_sub: "వ్యూస్ పెంచండి",
+    search_label: "🔍 వెతకండి", search_btn: "వెతకండి", try: "ప్రయత్నించండి:",
+    filter_platform: "1️⃣ ఎక్కడ పోస్ట్ చేయాలి? • ప్లాట్‌ఫారమ్", filter_lang: "2️⃣ భాషను ఎంచుకోండి", filter_lang_sub: "మీరు ఏ భాషలో వీడియోలు చేస్తారు?",
+    filter_region: "3️⃣ 📍 ప్రాంతం / రాష్ట్రం • ఎవరు చూస్తారు?", filter_region_desc: "స్థానిక దుకాణం కోసం అయితే ప్రాంతాన్ని ఎంచుకోండి — స్థానికులు ఎక్కువగా చూస్తారు.",
+    filter_topic: "4️⃣ టాపిక్ ఏమిటి? • వర్గం",
+    more_btn: "మరిన్ని ఫిల్టర్లు • 3", less_btn: "తక్కువ చూపు ▲",
+    filter_style: "🎬 వీడియో శైలి", filter_style_sub: "ఎలా ప్రారంభించాలి?",
+    filter_ease: "⭐ ఎంత సులభం?", filter_ease_sub: "ఫోన్‌లో చేయవచ్చా?",
+    filter_time: "⏰ ఎప్పుడు ట్రెండింగ్?",
+    lib_title: "వైరల్ హుక్స్ లైబ్రరీ", lib_sub: "క్రింద ఫిల్టర్లతో ఉత్తమ హుక్‌ను ఎంచుకోండి • ప్రతి 3 గంటలకు కొత్త ట్రెండ్",
+    sort_label: "క్రమం:", tips_title: "ఇంటి నుండి వైరల్ ఎలా అవ్వాలి? • 3 చిట్కాలు",
+    tip1_t: "మొదటి 3 సెకన్లు మాత్రమే మార్చండి", tip1_d: "పూర్తి వీడియో అలాగే ఉంచండి, ప్రారంభ హుక్‌ను మాత్రమే కాపీ చేయండి.",
+    tip2_t: "మీ నగరం పేరు వాడండి", tip2_d: "\"హైదరాబాద్ అమ్మాయిలు...\" — Facebook స్థానిక హుక్స్‌ను 5x ఎక్కువ చూపుతుంది.",
+    tip3_t: "ఫోన్ చాలు", tip3_d: "\"చాలా సులభం\" ఫిల్టర్‌ను ఎంచుకోండి — ల్యాప్‌టాప్ అవసరం లేదు.",
+    footer_note: "YouTube, Instagram, Facebook తో సంబంధం లేదు — స్ఫూర్తి కోసం మాత్రమే."
+  }
+};
+
+function getHookText(h){
+  if(currentLangUi === 'en') return h.hook;
+  const trans = hookTranslations[h.id];
+  if(trans && trans[currentLangUi]) return trans[currentLangUi];
+  // fallback: if no translation, show original but mark
+  return h.hook;
+}
+function translateUI(lang){
+  currentLangUi = lang;
+  const t = translations[lang] || translations['en'];
+  document.querySelectorAll('[data-t]').forEach(el=>{
+    const key = el.getAttribute('data-t');
+    if(t[key]) el.innerHTML = t[key];
+  });
+  const names = {en:'English', hi:'हिन्दी', bho:'भोजपुरी', ta:'தமிழ்', te:'తెలుగు', mr:'मराठी', bn:'বাংলা', gu:'Gujarati', pa:'Punjabi'};
+  const isEnglish = lang === 'en';
+  showToast(isEnglish ? 'UI in English ✓ • Hook cards in original language' : `UI translated to ${names[lang] || lang} ✓ • Hook cards also translated`);
+  const ph = {en: "Try: 'saree', 'money', 'dance', 'bhojpuri song'...", hi: "जैसे: 'साड़ी', 'पैसे', 'भोजपुरी', 'डांस'...", bho: "जैसे: 'साड़ी', 'गाना', 'भोजपुरी', 'नाच'...", ta: "முயற்சி: 'சேலை', 'பணம்', 'நடனம்'...", te: "ప్రయత్నం: 'చీర', 'డబ్బు', 'డాన్స్'...", mr: "प्रयत्न: 'साडी', 'पैसे', 'डान्स'...", bn: "চেষ্টা: 'শাড়ি', 'টাকা', 'নাচ'..."};
+  document.getElementById('searchInput').placeholder = ph[lang] || ph['en'];
+  // re-render cards with translated hook text
+  
+// === ENHANCEMENTS FOR FULL APP ===
+// PWA Install
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt=e; document.getElementById('installBtn')?.classList.remove('hidden'); });
+function installPWA(){ if(deferredPrompt){ deferredPrompt.prompt(); } else { showToast('To install: Chrome menu → Add to Home Screen 📲'); } }
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('/sw.js'); }
+
+// Voice Search (Web Speech API)
+function startVoice(){
+  const btn = document.getElementById('voiceBtn');
+  if(!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)){ showToast('Voice not supported on this browser, please type 🙏'); return; }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const rec = new SR(); rec.lang='hi-IN'; rec.interimResults=false;
+  rec.onstart=()=>{ btn.innerHTML='<i class="fa-solid fa-stop text-red-600 animate-pulse"></i>'; showToast('Bolo... Sun raha hu 🎤'); };
+  rec.onresult=e=>{ const txt=e.results[0][0].transcript; document.getElementById('searchInput').value=txt; searchQ=txt; visible=12; 
+// AI Hook Generator (Local demo + Real OpenAI via /api/generate)
+async function generateAIHooks(){
+  const topic = document.getElementById('aiTopic').value.trim();
+  const lang = document.getElementById('aiLang').value;
+  const cat = document.getElementById('aiCategory').value;
+  if(!topic){ showToast('Enter a topic first (e.g. saree, gym)'); return; }
+  const btn = document.getElementById('aiBtn');
+  btn.textContent='⏳ Generating...'; btn.disabled=true;
+  const results = document.getElementById('aiResults');
+  results.classList.remove('hidden'); results.innerHTML='<div class="text-center py-4 text-sm text-slate-500">Generating viral hooks with AI...</div>';
+  
+  // Try real API if available, else fallback to local templates
+  let hooks = null;
+  try {
+    const res = await fetch('/api/generate', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({topic, lang, cat})});
+    if(res.ok){ const data = await res.json(); if(data.hooks) hooks = data.hooks; }
+  } catch(e){}
+
+  if(!hooks){
+    // Local demo generation - 5 templates
+    const templates = [
+      `Ye 1 galti mat karo warna ${topic} fail ho jayega!`,
+      `Wait for it... ${topic} ka price sunke shock ho jaoge 😱`,
+      `POV: Sharma ji ka ladka finally ${topic} se wapas aaya 😭`,
+      `${topic} ka ye secret koi nahi batata 🤫`,
+      `1 din me ${topic} se 10k kaise kamaye? Ye dekho!`
+    ];
+    // Translate if bhojpuri/tamil etc - simple prefix
+    const langMap = { Bhojpuri: 'Are la la! ', Tamil: 'Chennai ponnu... ', Telugu: 'Telugu ammai... ' };
+    hooks = templates.map((h,i)=> {
+      let txt = h;
+      if(lang==='Bhojpuri' && i===0) txt = `ई 1 गलती मत करीं ना त ${topic} फेल हो जाई!`;
+      if(lang==='Bhojpuri' && i===1) txt = `रुकीं... ${topic} के दाम सुन के शॉक हो जाइब 😱`;
+      if(lang==='Tamil' && langMap[lang]) txt = langMap[lang] + h;
+      return {text: txt, why: `Curiosity + ${cat} • Works for ${lang}`, template: txt.replace(topic, '[YOUR TOPIC]')};
+    });
+  }
+  
+  results.innerHTML = hooks.map((h, i)=> `
+    <div class="border-2 border-slate-100 rounded-xl p-3 hover:border-purple-200 bg-gradient-to-r from-white to-purple-50/50">
+      <div class="flex justify-between items-start gap-2">
+        <p class="font-bold text-sm flex-1">"${h.text}"</p>
+        <span class="text-[10px] bg-purple-600 text-white px-2 py-0.5 rounded-full">${lang}</span>
+      </div>
+      <p class="text-xs text-slate-600 mt-1">${h.why}</p>
+      <div class="flex gap-2 mt-2">
+        <button onclick="navigator.clipboard.writeText('${h.text.replace(/'/g, "\'")}'); showToast('Copied ✓')" class="text-xs bg-slate-900 text-white px-3 py-1.5 rounded-full font-bold">Copy</button>
+        <button onclick="document.getElementById('aiModal').classList.add('hidden'); document.getElementById('searchInput').value='${h.text.split(' ').slice(0,3).join(' ')}'; searchQ='${h.text.split(' ').slice(0,2).join(' ')}'; render(); showToast('Searching similar hooks...')" class="text-xs border bg-white px-3 py-1.5 rounded-full font-bold">Find Similar</button>
+        <button onclick="shareWhatsAppAI('${h.text.replace(/'/g, "\'")}')" class="text-xs bg-green-500 text-white px-3 py-1.5 rounded-full font-bold"><i class="fa-brands fa-whatsapp"></i> Share</button>
+      </div>
+    </div>
+  `).join('');
+  btn.textContent='✨ Generate 5 Hooks'; btn.disabled=false;
+  showToast('5 hooks generated ✓');
+}
+function shareWhatsAppAI(text){
+  const url = encodeURIComponent(`🔥 AI Hook from Hookstar:\n"${text}"\n\nTry Hookstar: https://hookstar.vercel.app`);
+  window.open(`https://wa.me/?text=${url}`, '_blank');
+}
+
+// Razorpay Real Integration (needs RAZORPAY_KEY_ID)
+function openRazorpay(){
+  const key = window.RAZORPAY_KEY_ID || 'rzp_test_demo';
+  if(key==='rzp_test_demo'){
+    // demo fallback
+    activatePro(); return;
+  }
+  const options = {
+    key: key,
+    amount: 19900,
+    currency: 'INR',
+    name: 'Hookstar Pro',
+    description: 'Unlimited hooks & downloads',
+    handler: function(resp){ 
+      localStorage.setItem('hookstar_payment', JSON.stringify(resp));
+      activatePro(); showToast('Payment success ✓ Pro activated!');
+      // TODO: verify on server via /api/verify
+    },
+    prefill: { contact: JSON.parse(localStorage.getItem('hookstar_user')||'{}').phone || '' }
+  };
+  const rzp = new Razorpay(options); rzp.open();
+}
+// MSG91 Real OTP (needs MSG91_AUTH_KEY on server)
+async function sendRealOtp(phone){
+  // This calls your serverless function /api/send-otp which uses MSG91
+  const res = await fetch('/api/send-otp', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({phone})});
+  return res.ok;
+}
+
+render(); showToast(`Voice: "${txt}" ✓`); };
+  rec.onend=()=> btn.innerHTML='<i class="fa-solid fa-microphone text-xs"></i>';
+  rec.onerror=()=> { showToast('Voice failed, try again'); btn.innerHTML='<i class="fa-solid fa-microphone text-xs"></i>'; };
+  rec.start();
+}
+
+// WhatsApp Share
+function shareWhatsApp(id){
+  const h = hooks.find(x=>x.id===id);
+  const text = encodeURIComponent(`🔥 Viral Hook from Hookstar:\n"${getHookText(h)}"\n\nCopy template: ${h.template}\n\nTry more: https://hookstar.vercel.app`);
+  window.open(`https://wa.me/?text=${text}`, '_blank');
+  showToast('Opening WhatsApp... 📲');
+}
+function copyLink(id){
+  const url = location.href + '#hook-' + id;
+  navigator.clipboard.writeText(url); showToast('Link copied ✓');
+}
+
+// Freemium gating: 50 views/day free
+const FREE_LIMIT=50;
+function checkFreemium(){
+  const today = new Date().toDateString();
+  let data = JSON.parse(localStorage.getItem('hookstar_usage')||'{}');
+  if(data.date!==today){ data={date:today, count:0, isPro: data.isPro||false}; }
+  if(data.isPro) return true;
+  if(data.count >= FREE_LIMIT){
+    document.getElementById('proModal').classList.remove('hidden');
+    return false;
+  }
+  data.count++; localStorage.setItem('hookstar_usage', JSON.stringify(data));
+  const badge = document.getElementById('usageBadge');
+  if(badge) badge.textContent = `${data.count}/${FREE_LIMIT} free today`;
+  return true;
+}
+function activatePro(){ let d=JSON.parse(localStorage.getItem('hookstar_usage')||'{}'); d.isPro=true; localStorage.setItem('hookstar_usage', JSON.stringify(d)); document.getElementById('proModal').classList.add('hidden'); showToast('Pro activated! Unlimited access 🔓 (Demo)'); }
+function showPro(){ document.getElementById('proModal').classList.remove('hidden'); }
+
+// Auth OTP Mock
+let otpSent=false;
+function openAuth(){ document.getElementById('authModal').classList.remove('hidden'); }
+function sendOtp(){
+  const phone=document.getElementById('phoneInput').value;
+  if(phone.length<10){ showToast('Enter valid 10-digit mobile number'); return; }
+  otpSent=true; document.getElementById('otpSection').classList.remove('hidden');
+  document.getElementById('sendOtpBtn').textContent='Resend OTP';
+  showToast(`OTP sent to +91 ${phone} • Demo OTP is 1234`);
+}
+function verifyOtp(){
+  const otp=document.getElementById('otpInput').value;
+  if(otp==='1234'){ 
+    localStorage.setItem('hookstar_user', JSON.stringify({phone: document.getElementById('phoneInput').value, name:'Creator'}));
+    document.getElementById('authModal').classList.add('hidden');
+    document.getElementById('userBadge').textContent='✓ Logged in';
+    document.getElementById('userBadge').className='bg-green-100 border border-green-200 text-green-700 text-[11px] font-bold px-2.5 py-1 rounded-full';
+    showToast('Logged in successfully ✓ Welcome to Hookstar!');
+    updateAuthUI();
+  } else { showToast('Wrong OTP. Try 1234 for demo'); }
+}
+function updateAuthUI(){
+  const u=JSON.parse(localStorage.getItem('hookstar_user')||'null');
+  if(u){ document.getElementById('authBtn').textContent='✓ ' + u.phone; }
+}
+updateAuthUI();
+
+// Override openDetail to check freemium
+const _origOpenDetail = openDetail;
+openDetail = function(id){
+  if(!checkFreemium()) return;
+  _origOpenDetail(id);
+}
+
+// Hook original cardHTML to add whatsapp button inside detail? We'll add buttons in modal dynamically
+
+
+// AI Hook Generator (Local demo + Real OpenAI via /api/generate)
+async function generateAIHooks(){
+  const topic = document.getElementById('aiTopic').value.trim();
+  const lang = document.getElementById('aiLang').value;
+  const cat = document.getElementById('aiCategory').value;
+  if(!topic){ showToast('Enter a topic first (e.g. saree, gym)'); return; }
+  const btn = document.getElementById('aiBtn');
+  btn.textContent='⏳ Generating...'; btn.disabled=true;
+  const results = document.getElementById('aiResults');
+  results.classList.remove('hidden'); results.innerHTML='<div class="text-center py-4 text-sm text-slate-500">Generating viral hooks with AI...</div>';
+  
+  // Try real API if available, else fallback to local templates
+  let hooks = null;
+  try {
+    const res = await fetch('/api/generate', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({topic, lang, cat})});
+    if(res.ok){ const data = await res.json(); if(data.hooks) hooks = data.hooks; }
+  } catch(e){}
+
+  if(!hooks){
+    // Local demo generation - 5 templates
+    const templates = [
+      `Ye 1 galti mat karo warna ${topic} fail ho jayega!`,
+      `Wait for it... ${topic} ka price sunke shock ho jaoge 😱`,
+      `POV: Sharma ji ka ladka finally ${topic} se wapas aaya 😭`,
+      `${topic} ka ye secret koi nahi batata 🤫`,
+      `1 din me ${topic} se 10k kaise kamaye? Ye dekho!`
+    ];
+    // Translate if bhojpuri/tamil etc - simple prefix
+    const langMap = { Bhojpuri: 'Are la la! ', Tamil: 'Chennai ponnu... ', Telugu: 'Telugu ammai... ' };
+    hooks = templates.map((h,i)=> {
+      let txt = h;
+      if(lang==='Bhojpuri' && i===0) txt = `ई 1 गलती मत करीं ना त ${topic} फेल हो जाई!`;
+      if(lang==='Bhojpuri' && i===1) txt = `रुकीं... ${topic} के दाम सुन के शॉक हो जाइब 😱`;
+      if(lang==='Tamil' && langMap[lang]) txt = langMap[lang] + h;
+      return {text: txt, why: `Curiosity + ${cat} • Works for ${lang}`, template: txt.replace(topic, '[YOUR TOPIC]')};
+    });
+  }
+  
+  results.innerHTML = hooks.map((h, i)=> `
+    <div class="border-2 border-slate-100 rounded-xl p-3 hover:border-purple-200 bg-gradient-to-r from-white to-purple-50/50">
+      <div class="flex justify-between items-start gap-2">
+        <p class="font-bold text-sm flex-1">"${h.text}"</p>
+        <span class="text-[10px] bg-purple-600 text-white px-2 py-0.5 rounded-full">${lang}</span>
+      </div>
+      <p class="text-xs text-slate-600 mt-1">${h.why}</p>
+      <div class="flex gap-2 mt-2">
+        <button onclick="navigator.clipboard.writeText('${h.text.replace(/'/g, "\'")}'); showToast('Copied ✓')" class="text-xs bg-slate-900 text-white px-3 py-1.5 rounded-full font-bold">Copy</button>
+        <button onclick="document.getElementById('aiModal').classList.add('hidden'); document.getElementById('searchInput').value='${h.text.split(' ').slice(0,3).join(' ')}'; searchQ='${h.text.split(' ').slice(0,2).join(' ')}'; render(); showToast('Searching similar hooks...')" class="text-xs border bg-white px-3 py-1.5 rounded-full font-bold">Find Similar</button>
+        <button onclick="shareWhatsAppAI('${h.text.replace(/'/g, "\'")}')" class="text-xs bg-green-500 text-white px-3 py-1.5 rounded-full font-bold"><i class="fa-brands fa-whatsapp"></i> Share</button>
+      </div>
+    </div>
+  `).join('');
+  btn.textContent='✨ Generate 5 Hooks'; btn.disabled=false;
+  showToast('5 hooks generated ✓');
+}
+function shareWhatsAppAI(text){
+  const url = encodeURIComponent(`🔥 AI Hook from Hookstar:\n"${text}"\n\nTry Hookstar: https://hookstar.vercel.app`);
+  window.open(`https://wa.me/?text=${url}`, '_blank');
+}
+
+// Razorpay Real Integration (needs RAZORPAY_KEY_ID)
+function openRazorpay(){
+  const key = window.RAZORPAY_KEY_ID || 'rzp_test_demo';
+  if(key==='rzp_test_demo'){
+    // demo fallback
+    activatePro(); return;
+  }
+  const options = {
+    key: key,
+    amount: 19900,
+    currency: 'INR',
+    name: 'Hookstar Pro',
+    description: 'Unlimited hooks & downloads',
+    handler: function(resp){ 
+      localStorage.setItem('hookstar_payment', JSON.stringify(resp));
+      activatePro(); showToast('Payment success ✓ Pro activated!');
+      // TODO: verify on server via /api/verify
+    },
+    prefill: { contact: JSON.parse(localStorage.getItem('hookstar_user')||'{}').phone || '' }
+  };
+  const rzp = new Razorpay(options); rzp.open();
+}
+// MSG91 Real OTP (needs MSG91_AUTH_KEY on server)
+async function sendRealOtp(phone){
+  // This calls your serverless function /api/send-otp which uses MSG91
+  const res = await fetch('/api/send-otp', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({phone})});
+  return res.ok;
+}
+
+render();
+  // if modal open, update it
+  const modal = document.getElementById('detailModal');
+  if(modal && !modal.classList.contains('hidden') && window._currentHook){
+    openDetail(window._currentHook.id);
+  }
+}
+
+function render(){
+  const sort = document.getElementById('sortSelect').value;
+  let list = [...hooks];
+  if(filters.platform!=='all') list = list.filter(h=>h.platform===filters.platform);
+  if(filters.lang!=='all') list = list.filter(h=>h.lang===filters.lang);
+  if(filters.region!=='all') list = list.filter(h=>h.region===filters.region);
+  if(filters.category!=='all') list = list.filter(h=>h.category===filters.category);
+  if(filters.type!=='all') list = list.filter(h=>h.type===filters.type);
+  if(filters.difficulty!=='all') list = list.filter(h=>h.difficulty===filters.difficulty);
+  if(filters.time!=='all') list = list.filter(h=>h.time===filters.time);
+  if(searchQ) list = list.filter(h=> (h.hook+h.creator+h.tags+h.region).toLowerCase().includes(searchQ.toLowerCase()));
+  if(sort==='views') list.sort((a,b)=> parseFloat(b.views)-parseFloat(a.views));
+  if(sort==='recent') list.sort((a,b)=> b.id - a.id);
+  if(sort==='saves') list.sort((a,b)=> parseFloat(b.score)-parseFloat(a.score));
+
+  document.getElementById('showingCount').textContent = Math.min(visible, list.length);
+  document.getElementById('totalCount').textContent = list.length;
+  document.getElementById('countBadge').textContent = list.length + ' hooks';
+  const grid = document.getElementById('grid');
+  grid.innerHTML = list.slice(0,visible).map(h=> cardHTML(h)).join('') || `<div class="col-span-full text-center py-16 bg-white rounded-2xl border-2 border-dashed"><div class="text-4xl">🔍</div><div class="font-bold mt-2">Koi hook nahi mila</div><p class="text-sm text-slate-500">Filter hatakar dobara try karo</p><button onclick="clearAll()" class="mt-3 bg-slate-900 text-white px-5 py-2 rounded-full text-sm font-bold">Clear Filters</button></div>`;
+  updateActive();
+}
+
+function cardHTML(h){
+  const platClass = h.platform==='YouTube'?'platform-yt': h.platform==='Instagram'?'platform-ig':'platform-fb';
+  const platIcon = h.platform==='YouTube'?'fa-youtube': h.platform==='Instagram'?'fa-instagram':'fa-facebook';
+  const diffColor = h.difficulty==='Easy' ? 'bg-green-100 text-green-700 border-green-200' : h.difficulty==='Medium' ? 'bg-amber-100 text-amber-700 border-amber-200' : 'bg-red-50 text-red-600 border-red-200';
+  const diffText = h.difficulty==='Easy' ? '🟢 Aasan' : h.difficulty==='Medium' ? '🟡 Needs Editing' : '🔴 Pro';
+  return `
+  <div onclick="openDetail(${h.id})" class="card-hover bg-white rounded-2xl overflow-hidden border-2 border-slate-100 cursor-pointer group hover:border-orange-200">
+    <div class="relative aspect-[9/12] overflow-hidden bg-slate-900">
+      <img src="${h.thumb}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/5 to-black/20"></div>
+      <div class="absolute top-2 left-2 flex gap-1">
+        <span class="bg-white text-slate-900 text-[10px] font-black px-2 py-1 rounded-full">HOOK • 3 sec</span>
+        <span class="${platClass} text-white text-[10px] font-bold px-2 py-1 rounded-full flex items-center gap-1"><i class="fa-brands ${platIcon}"></i> ${h.platform}</span>
+      </div>
+      <div class="absolute top-2 right-2 flex flex-col gap-1 items-end">
+        <span class="bg-black/70 backdrop-blur text-white text-[10px] font-bold px-2 py-1 rounded-full">${h.lang}</span>
+        ${currentLangUi !== 'en' && hookTranslations[h.id] && hookTranslations[h.id][currentLangUi] ? `<span class="bg-green-600 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">Translated ✓</span>` : ``}
+        <span class="bg-white/90 text-slate-900 text-[10px] font-bold px-2 py-0.5 rounded-full">📍 ${h.region}</span>
+      </div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-11 h-11 bg-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition shadow-lg">
+        <i class="fa-solid fa-play text-slate-900 ml-0.5 text-sm"></i>
+      </div>
+      <div class="absolute bottom-0 p-3.5 text-white">
+        <p class="font-bold text-[15px] leading-[1.2] line-clamp-3">"${getHookText(h)}"</p>
+        ${currentLangUi !== 'en' && hookTranslations[h.id] && hookTranslations[h.id][currentLangUi] ? `<div class="text-[10px] opacity-60 mt-1 italic">Original: "${h.hook}"</div>` : ''}
+        <div class="flex items-center gap-1.5 mt-2.5">
+          <img src="https://i.pravatar.cc/100?img=${h.id+10}" class="w-5 h-5 rounded-full border-2 border-white/80">
+          <span class="text-xs font-semibold truncate">${h.creator}</span>
+        </div>
+        <div class="flex gap-1.5 mt-2">
+          <span class="text-[10px] bg-white/20 backdrop-blur px-2 py-1 rounded-full font-bold">${h.category}</span>
+          <span class="text-[10px] border ${diffColor} px-2 py-1 rounded-full font-bold">${diffText}</span>
+        </div>
+      </div>
+    </div>
+    <div class="p-3 flex items-center justify-between text-xs">
+      <div class="flex items-center gap-3">
+        <span class="flex items-center gap-1 font-bold"><i class="fa-solid fa-eye text-slate-400"></i> ${h.views}</span>
+        <span class="flex items-center gap-1 font-bold"><i class="fa-solid fa-heart text-red-500"></i> ${h.likes}</span>
+      </div>
+      <span class="bg-green-50 border border-green-200 text-green-700 font-black px-2 py-1 rounded-full text-[11px]">${h.score}/10</span>
+    </div>
+  </div>`;
+}
+
+function openDetail(id){
+  const h = hooks.find(x=>x.id===id);
+  document.getElementById('mThumb').src = h.thumb;
+  document.getElementById('mPlatform').textContent = h.platform;
+  document.getElementById('mPlatform').className = (h.platform==='YouTube'?'platform-yt': h.platform==='Instagram'?'platform-ig':'platform-fb') + ' text-[11px] font-bold px-2 py-1 rounded-full text-white';
+  const displayHook = getHookText(h);
+  document.getElementById('mHook').textContent = `"${displayHook}"`;
+  document.getElementById('mMeta').textContent = `${h.creator} • ${h.views} views • ${h.likes} likes • ${h.lang} • 📍 ${h.region}`;
+  document.getElementById('mCategory').textContent = `${h.category} • ${h.lang} • ${h.type}`;
+  document.getElementById('mRegionTag').textContent = `📍 ${h.region} India • ${h.time} ka trend • ${h.difficulty==='Easy'?'🟢 Phone se ban jayega':h.difficulty==='Medium'?'🟡 Thoda edit':''}`;
+  document.getElementById('mTitle').textContent = displayHook;
+  document.getElementById('mViews').textContent = h.views;
+  document.getElementById('mLikes').textContent = h.likes;
+  document.getElementById('mScore').textContent = h.score+'/10';
+  document.getElementById('mWhy').textContent = h.why;
+  document.getElementById('mTip').textContent = h.tip;
+  // show translated template hint if not English
+  let templateToShow = h.template;
+  if(currentLangUi !== 'en' && hookTranslations[h.id] && hookTranslations[h.id][currentLangUi]){
+    templateToShow = h.template + "\n\n// Translated hook: " + hookTranslations[h.id][currentLangUi];
+  }
+  document.getElementById('mTemplate').textContent = templateToShow;
+  document.getElementById('mTags').textContent = h.tags;
+  document.getElementById('detailModal').classList.remove('hidden');
+}
+function closeDetail(){ document.getElementById('detailModal').classList.add('hidden'); }
+function copyTemplate(){ navigator.clipboard.writeText(document.getElementById('mTemplate').textContent); showToast('Copy ho gaya! CapCut / VN me paste karo ✂️ ✓'); }
+function copyTags(){ navigator.clipboard.writeText(document.getElementById('mTags').textContent); showToast('Hashtags copy ho gaye ✓'); }
+function downloadHook(){ showToast('Download ho raha hai (demo) — asli app me bina watermark milega 📥'); }
+function saveHook(){ showToast('Save ho gaya 🔖 — Aapke collection me'); }
+function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.remove('hidden'); setTimeout(()=>t.classList.add('hidden'),2600); }
+function doSearch(){ searchQ=document.getElementById('searchInput').value; visible=12; 
+// === ENHANCEMENTS FOR FULL APP ===
+// PWA Install
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt=e; document.getElementById('installBtn')?.classList.remove('hidden'); });
+function installPWA(){ if(deferredPrompt){ deferredPrompt.prompt(); } else { showToast('To install: Chrome menu → Add to Home Screen 📲'); } }
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('/sw.js'); }
+
+// Voice Search (Web Speech API)
+function startVoice(){
+  const btn = document.getElementById('voiceBtn');
+  if(!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)){ showToast('Voice not supported on this browser, please type 🙏'); return; }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const rec = new SR(); rec.lang='hi-IN'; rec.interimResults=false;
+  rec.onstart=()=>{ btn.innerHTML='<i class="fa-solid fa-stop text-red-600 animate-pulse"></i>'; showToast('Bolo... Sun raha hu 🎤'); };
+  rec.onresult=e=>{ const txt=e.results[0][0].transcript; document.getElementById('searchInput').value=txt; searchQ=txt; visible=12; 
+// AI Hook Generator (Local demo + Real OpenAI via /api/generate)
+async function generateAIHooks(){
+  const topic = document.getElementById('aiTopic').value.trim();
+  const lang = document.getElementById('aiLang').value;
+  const cat = document.getElementById('aiCategory').value;
+  if(!topic){ showToast('Enter a topic first (e.g. saree, gym)'); return; }
+  const btn = document.getElementById('aiBtn');
+  btn.textContent='⏳ Generating...'; btn.disabled=true;
+  const results = document.getElementById('aiResults');
+  results.classList.remove('hidden'); results.innerHTML='<div class="text-center py-4 text-sm text-slate-500">Generating viral hooks with AI...</div>';
+  
+  // Try real API if available, else fallback to local templates
+  let hooks = null;
+  try {
+    const res = await fetch('/api/generate', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({topic, lang, cat})});
+    if(res.ok){ const data = await res.json(); if(data.hooks) hooks = data.hooks; }
+  } catch(e){}
+
+  if(!hooks){
+    // Local demo generation - 5 templates
+    const templates = [
+      `Ye 1 galti mat karo warna ${topic} fail ho jayega!`,
+      `Wait for it... ${topic} ka price sunke shock ho jaoge 😱`,
+      `POV: Sharma ji ka ladka finally ${topic} se wapas aaya 😭`,
+      `${topic} ka ye secret koi nahi batata 🤫`,
+      `1 din me ${topic} se 10k kaise kamaye? Ye dekho!`
+    ];
+    // Translate if bhojpuri/tamil etc - simple prefix
+    const langMap = { Bhojpuri: 'Are la la! ', Tamil: 'Chennai ponnu... ', Telugu: 'Telugu ammai... ' };
+    hooks = templates.map((h,i)=> {
+      let txt = h;
+      if(lang==='Bhojpuri' && i===0) txt = `ई 1 गलती मत करीं ना त ${topic} फेल हो जाई!`;
+      if(lang==='Bhojpuri' && i===1) txt = `रुकीं... ${topic} के दाम सुन के शॉक हो जाइब 😱`;
+      if(lang==='Tamil' && langMap[lang]) txt = langMap[lang] + h;
+      return {text: txt, why: `Curiosity + ${cat} • Works for ${lang}`, template: txt.replace(topic, '[YOUR TOPIC]')};
+    });
+  }
+  
+  results.innerHTML = hooks.map((h, i)=> `
+    <div class="border-2 border-slate-100 rounded-xl p-3 hover:border-purple-200 bg-gradient-to-r from-white to-purple-50/50">
+      <div class="flex justify-between items-start gap-2">
+        <p class="font-bold text-sm flex-1">"${h.text}"</p>
+        <span class="text-[10px] bg-purple-600 text-white px-2 py-0.5 rounded-full">${lang}</span>
+      </div>
+      <p class="text-xs text-slate-600 mt-1">${h.why}</p>
+      <div class="flex gap-2 mt-2">
+        <button onclick="navigator.clipboard.writeText('${h.text.replace(/'/g, "\'")}'); showToast('Copied ✓')" class="text-xs bg-slate-900 text-white px-3 py-1.5 rounded-full font-bold">Copy</button>
+        <button onclick="document.getElementById('aiModal').classList.add('hidden'); document.getElementById('searchInput').value='${h.text.split(' ').slice(0,3).join(' ')}'; searchQ='${h.text.split(' ').slice(0,2).join(' ')}'; render(); showToast('Searching similar hooks...')" class="text-xs border bg-white px-3 py-1.5 rounded-full font-bold">Find Similar</button>
+        <button onclick="shareWhatsAppAI('${h.text.replace(/'/g, "\'")}')" class="text-xs bg-green-500 text-white px-3 py-1.5 rounded-full font-bold"><i class="fa-brands fa-whatsapp"></i> Share</button>
+      </div>
+    </div>
+  `).join('');
+  btn.textContent='✨ Generate 5 Hooks'; btn.disabled=false;
+  showToast('5 hooks generated ✓');
+}
+function shareWhatsAppAI(text){
+  const url = encodeURIComponent(`🔥 AI Hook from Hookstar:\n"${text}"\n\nTry Hookstar: https://hookstar.vercel.app`);
+  window.open(`https://wa.me/?text=${url}`, '_blank');
+}
+
+// Razorpay Real Integration (needs RAZORPAY_KEY_ID)
+function openRazorpay(){
+  const key = window.RAZORPAY_KEY_ID || 'rzp_test_demo';
+  if(key==='rzp_test_demo'){
+    // demo fallback
+    activatePro(); return;
+  }
+  const options = {
+    key: key,
+    amount: 19900,
+    currency: 'INR',
+    name: 'Hookstar Pro',
+    description: 'Unlimited hooks & downloads',
+    handler: function(resp){ 
+      localStorage.setItem('hookstar_payment', JSON.stringify(resp));
+      activatePro(); showToast('Payment success ✓ Pro activated!');
+      // TODO: verify on server via /api/verify
+    },
+    prefill: { contact: JSON.parse(localStorage.getItem('hookstar_user')||'{}').phone || '' }
+  };
+  const rzp = new Razorpay(options); rzp.open();
+}
+// MSG91 Real OTP (needs MSG91_AUTH_KEY on server)
+async function sendRealOtp(phone){
+  // This calls your serverless function /api/send-otp which uses MSG91
+  const res = await fetch('/api/send-otp', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({phone})});
+  return res.ok;
+}
+
+render(); showToast(`Voice: "${txt}" ✓`); };
+  rec.onend=()=> btn.innerHTML='<i class="fa-solid fa-microphone text-xs"></i>';
+  rec.onerror=()=> { showToast('Voice failed, try again'); btn.innerHTML='<i class="fa-solid fa-microphone text-xs"></i>'; };
+  rec.start();
+}
+
+// WhatsApp Share
+function shareWhatsApp(id){
+  const h = hooks.find(x=>x.id===id);
+  const text = encodeURIComponent(`🔥 Viral Hook from Hookstar:\n"${getHookText(h)}"\n\nCopy template: ${h.template}\n\nTry more: https://hookstar.vercel.app`);
+  window.open(`https://wa.me/?text=${text}`, '_blank');
+  showToast('Opening WhatsApp... 📲');
+}
+function copyLink(id){
+  const url = location.href + '#hook-' + id;
+  navigator.clipboard.writeText(url); showToast('Link copied ✓');
+}
+
+// Freemium gating: 50 views/day free
+const FREE_LIMIT=50;
+function checkFreemium(){
+  const today = new Date().toDateString();
+  let data = JSON.parse(localStorage.getItem('hookstar_usage')||'{}');
+  if(data.date!==today){ data={date:today, count:0, isPro: data.isPro||false}; }
+  if(data.isPro) return true;
+  if(data.count >= FREE_LIMIT){
+    document.getElementById('proModal').classList.remove('hidden');
+    return false;
+  }
+  data.count++; localStorage.setItem('hookstar_usage', JSON.stringify(data));
+  const badge = document.getElementById('usageBadge');
+  if(badge) badge.textContent = `${data.count}/${FREE_LIMIT} free today`;
+  return true;
+}
+function activatePro(){ let d=JSON.parse(localStorage.getItem('hookstar_usage')||'{}'); d.isPro=true; localStorage.setItem('hookstar_usage', JSON.stringify(d)); document.getElementById('proModal').classList.add('hidden'); showToast('Pro activated! Unlimited access 🔓 (Demo)'); }
+function showPro(){ document.getElementById('proModal').classList.remove('hidden'); }
+
+// Auth OTP Mock
+let otpSent=false;
+function openAuth(){ document.getElementById('authModal').classList.remove('hidden'); }
+function sendOtp(){
+  const phone=document.getElementById('phoneInput').value;
+  if(phone.length<10){ showToast('Enter valid 10-digit mobile number'); return; }
+  otpSent=true; document.getElementById('otpSection').classList.remove('hidden');
+  document.getElementById('sendOtpBtn').textContent='Resend OTP';
+  showToast(`OTP sent to +91 ${phone} • Demo OTP is 1234`);
+}
+function verifyOtp(){
+  const otp=document.getElementById('otpInput').value;
+  if(otp==='1234'){ 
+    localStorage.setItem('hookstar_user', JSON.stringify({phone: document.getElementById('phoneInput').value, name:'Creator'}));
+    document.getElementById('authModal').classList.add('hidden');
+    document.getElementById('userBadge').textContent='✓ Logged in';
+    document.getElementById('userBadge').className='bg-green-100 border border-green-200 text-green-700 text-[11px] font-bold px-2.5 py-1 rounded-full';
+    showToast('Logged in successfully ✓ Welcome to Hookstar!');
+    updateAuthUI();
+  } else { showToast('Wrong OTP. Try 1234 for demo'); }
+}
+function updateAuthUI(){
+  const u=JSON.parse(localStorage.getItem('hookstar_user')||'null');
+  if(u){ document.getElementById('authBtn').textContent='✓ ' + u.phone; }
+}
+updateAuthUI();
+
+// Override openDetail to check freemium
+const _origOpenDetail = openDetail;
+openDetail = function(id){
+  if(!checkFreemium()) return;
+  _origOpenDetail(id);
+}
+
+// Hook original cardHTML to add whatsapp button inside detail? We'll add buttons in modal dynamically
+
+
+// AI Hook Generator (Local demo + Real OpenAI via /api/generate)
+async function generateAIHooks(){
+  const topic = document.getElementById('aiTopic').value.trim();
+  const lang = document.getElementById('aiLang').value;
+  const cat = document.getElementById('aiCategory').value;
+  if(!topic){ showToast('Enter a topic first (e.g. saree, gym)'); return; }
+  const btn = document.getElementById('aiBtn');
+  btn.textContent='⏳ Generating...'; btn.disabled=true;
+  const results = document.getElementById('aiResults');
+  results.classList.remove('hidden'); results.innerHTML='<div class="text-center py-4 text-sm text-slate-500">Generating viral hooks with AI...</div>';
+  
+  // Try real API if available, else fallback to local templates
+  let hooks = null;
+  try {
+    const res = await fetch('/api/generate', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({topic, lang, cat})});
+    if(res.ok){ const data = await res.json(); if(data.hooks) hooks = data.hooks; }
+  } catch(e){}
+
+  if(!hooks){
+    // Local demo generation - 5 templates
+    const templates = [
+      `Ye 1 galti mat karo warna ${topic} fail ho jayega!`,
+      `Wait for it... ${topic} ka price sunke shock ho jaoge 😱`,
+      `POV: Sharma ji ka ladka finally ${topic} se wapas aaya 😭`,
+      `${topic} ka ye secret koi nahi batata 🤫`,
+      `1 din me ${topic} se 10k kaise kamaye? Ye dekho!`
+    ];
+    // Translate if bhojpuri/tamil etc - simple prefix
+    const langMap = { Bhojpuri: 'Are la la! ', Tamil: 'Chennai ponnu... ', Telugu: 'Telugu ammai... ' };
+    hooks = templates.map((h,i)=> {
+      let txt = h;
+      if(lang==='Bhojpuri' && i===0) txt = `ई 1 गलती मत करीं ना त ${topic} फेल हो जाई!`;
+      if(lang==='Bhojpuri' && i===1) txt = `रुकीं... ${topic} के दाम सुन के शॉक हो जाइब 😱`;
+      if(lang==='Tamil' && langMap[lang]) txt = langMap[lang] + h;
+      return {text: txt, why: `Curiosity + ${cat} • Works for ${lang}`, template: txt.replace(topic, '[YOUR TOPIC]')};
+    });
+  }
+  
+  results.innerHTML = hooks.map((h, i)=> `
+    <div class="border-2 border-slate-100 rounded-xl p-3 hover:border-purple-200 bg-gradient-to-r from-white to-purple-50/50">
+      <div class="flex justify-between items-start gap-2">
+        <p class="font-bold text-sm flex-1">"${h.text}"</p>
+        <span class="text-[10px] bg-purple-600 text-white px-2 py-0.5 rounded-full">${lang}</span>
+      </div>
+      <p class="text-xs text-slate-600 mt-1">${h.why}</p>
+      <div class="flex gap-2 mt-2">
+        <button onclick="navigator.clipboard.writeText('${h.text.replace(/'/g, "\'")}'); showToast('Copied ✓')" class="text-xs bg-slate-900 text-white px-3 py-1.5 rounded-full font-bold">Copy</button>
+        <button onclick="document.getElementById('aiModal').classList.add('hidden'); document.getElementById('searchInput').value='${h.text.split(' ').slice(0,3).join(' ')}'; searchQ='${h.text.split(' ').slice(0,2).join(' ')}'; render(); showToast('Searching similar hooks...')" class="text-xs border bg-white px-3 py-1.5 rounded-full font-bold">Find Similar</button>
+        <button onclick="shareWhatsAppAI('${h.text.replace(/'/g, "\'")}')" class="text-xs bg-green-500 text-white px-3 py-1.5 rounded-full font-bold"><i class="fa-brands fa-whatsapp"></i> Share</button>
+      </div>
+    </div>
+  `).join('');
+  btn.textContent='✨ Generate 5 Hooks'; btn.disabled=false;
+  showToast('5 hooks generated ✓');
+}
+function shareWhatsAppAI(text){
+  const url = encodeURIComponent(`🔥 AI Hook from Hookstar:\n"${text}"\n\nTry Hookstar: https://hookstar.vercel.app`);
+  window.open(`https://wa.me/?text=${url}`, '_blank');
+}
+
+// Razorpay Real Integration (needs RAZORPAY_KEY_ID)
+function openRazorpay(){
+  const key = window.RAZORPAY_KEY_ID || 'rzp_test_demo';
+  if(key==='rzp_test_demo'){
+    // demo fallback
+    activatePro(); return;
+  }
+  const options = {
+    key: key,
+    amount: 19900,
+    currency: 'INR',
+    name: 'Hookstar Pro',
+    description: 'Unlimited hooks & downloads',
+    handler: function(resp){ 
+      localStorage.setItem('hookstar_payment', JSON.stringify(resp));
+      activatePro(); showToast('Payment success ✓ Pro activated!');
+      // TODO: verify on server via /api/verify
+    },
+    prefill: { contact: JSON.parse(localStorage.getItem('hookstar_user')||'{}').phone || '' }
+  };
+  const rzp = new Razorpay(options); rzp.open();
+}
+// MSG91 Real OTP (needs MSG91_AUTH_KEY on server)
+async function sendRealOtp(phone){
+  // This calls your serverless function /api/send-otp which uses MSG91
+  const res = await fetch('/api/send-otp', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({phone})});
+  return res.ok;
+}
+
+render(); }
+function quickSearch(q){ document.getElementById('searchInput').value=q; searchQ=q; visible=12; 
+// === ENHANCEMENTS FOR FULL APP ===
+// PWA Install
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt=e; document.getElementById('installBtn')?.classList.remove('hidden'); });
+function installPWA(){ if(deferredPrompt){ deferredPrompt.prompt(); } else { showToast('To install: Chrome menu → Add to Home Screen 📲'); } }
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('/sw.js'); }
+
+// Voice Search (Web Speech API)
+function startVoice(){
+  const btn = document.getElementById('voiceBtn');
+  if(!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)){ showToast('Voice not supported on this browser, please type 🙏'); return; }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const rec = new SR(); rec.lang='hi-IN'; rec.interimResults=false;
+  rec.onstart=()=>{ btn.innerHTML='<i class="fa-solid fa-stop text-red-600 animate-pulse"></i>'; showToast('Bolo... Sun raha hu 🎤'); };
+  rec.onresult=e=>{ const txt=e.results[0][0].transcript; document.getElementById('searchInput').value=txt; searchQ=txt; visible=12; 
+// AI Hook Generator (Local demo + Real OpenAI via /api/generate)
+async function generateAIHooks(){
+  const topic = document.getElementById('aiTopic').value.trim();
+  const lang = document.getElementById('aiLang').value;
+  const cat = document.getElementById('aiCategory').value;
+  if(!topic){ showToast('Enter a topic first (e.g. saree, gym)'); return; }
+  const btn = document.getElementById('aiBtn');
+  btn.textContent='⏳ Generating...'; btn.disabled=true;
+  const results = document.getElementById('aiResults');
+  results.classList.remove('hidden'); results.innerHTML='<div class="text-center py-4 text-sm text-slate-500">Generating viral hooks with AI...</div>';
+  
+  // Try real API if available, else fallback to local templates
+  let hooks = null;
+  try {
+    const res = await fetch('/api/generate', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({topic, lang, cat})});
+    if(res.ok){ const data = await res.json(); if(data.hooks) hooks = data.hooks; }
+  } catch(e){}
+
+  if(!hooks){
+    // Local demo generation - 5 templates
+    const templates = [
+      `Ye 1 galti mat karo warna ${topic} fail ho jayega!`,
+      `Wait for it... ${topic} ka price sunke shock ho jaoge 😱`,
+      `POV: Sharma ji ka ladka finally ${topic} se wapas aaya 😭`,
+      `${topic} ka ye secret koi nahi batata 🤫`,
+      `1 din me ${topic} se 10k kaise kamaye? Ye dekho!`
+    ];
+    // Translate if bhojpuri/tamil etc - simple prefix
+    const langMap = { Bhojpuri: 'Are la la! ', Tamil: 'Chennai ponnu... ', Telugu: 'Telugu ammai... ' };
+    hooks = templates.map((h,i)=> {
+      let txt = h;
+      if(lang==='Bhojpuri' && i===0) txt = `ई 1 गलती मत करीं ना त ${topic} फेल हो जाई!`;
+      if(lang==='Bhojpuri' && i===1) txt = `रुकीं... ${topic} के दाम सुन के शॉक हो जाइब 😱`;
+      if(lang==='Tamil' && langMap[lang]) txt = langMap[lang] + h;
+      return {text: txt, why: `Curiosity + ${cat} • Works for ${lang}`, template: txt.replace(topic, '[YOUR TOPIC]')};
+    });
+  }
+  
+  results.innerHTML = hooks.map((h, i)=> `
+    <div class="border-2 border-slate-100 rounded-xl p-3 hover:border-purple-200 bg-gradient-to-r from-white to-purple-50/50">
+      <div class="flex justify-between items-start gap-2">
+        <p class="font-bold text-sm flex-1">"${h.text}"</p>
+        <span class="text-[10px] bg-purple-600 text-white px-2 py-0.5 rounded-full">${lang}</span>
+      </div>
+      <p class="text-xs text-slate-600 mt-1">${h.why}</p>
+      <div class="flex gap-2 mt-2">
+        <button onclick="navigator.clipboard.writeText('${h.text.replace(/'/g, "\'")}'); showToast('Copied ✓')" class="text-xs bg-slate-900 text-white px-3 py-1.5 rounded-full font-bold">Copy</button>
+        <button onclick="document.getElementById('aiModal').classList.add('hidden'); document.getElementById('searchInput').value='${h.text.split(' ').slice(0,3).join(' ')}'; searchQ='${h.text.split(' ').slice(0,2).join(' ')}'; render(); showToast('Searching similar hooks...')" class="text-xs border bg-white px-3 py-1.5 rounded-full font-bold">Find Similar</button>
+        <button onclick="shareWhatsAppAI('${h.text.replace(/'/g, "\'")}')" class="text-xs bg-green-500 text-white px-3 py-1.5 rounded-full font-bold"><i class="fa-brands fa-whatsapp"></i> Share</button>
+      </div>
+    </div>
+  `).join('');
+  btn.textContent='✨ Generate 5 Hooks'; btn.disabled=false;
+  showToast('5 hooks generated ✓');
+}
+function shareWhatsAppAI(text){
+  const url = encodeURIComponent(`🔥 AI Hook from Hookstar:\n"${text}"\n\nTry Hookstar: https://hookstar.vercel.app`);
+  window.open(`https://wa.me/?text=${url}`, '_blank');
+}
+
+// Razorpay Real Integration (needs RAZORPAY_KEY_ID)
+function openRazorpay(){
+  const key = window.RAZORPAY_KEY_ID || 'rzp_test_demo';
+  if(key==='rzp_test_demo'){
+    // demo fallback
+    activatePro(); return;
+  }
+  const options = {
+    key: key,
+    amount: 19900,
+    currency: 'INR',
+    name: 'Hookstar Pro',
+    description: 'Unlimited hooks & downloads',
+    handler: function(resp){ 
+      localStorage.setItem('hookstar_payment', JSON.stringify(resp));
+      activatePro(); showToast('Payment success ✓ Pro activated!');
+      // TODO: verify on server via /api/verify
+    },
+    prefill: { contact: JSON.parse(localStorage.getItem('hookstar_user')||'{}').phone || '' }
+  };
+  const rzp = new Razorpay(options); rzp.open();
+}
+// MSG91 Real OTP (needs MSG91_AUTH_KEY on server)
+async function sendRealOtp(phone){
+  // This calls your serverless function /api/send-otp which uses MSG91
+  const res = await fetch('/api/send-otp', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({phone})});
+  return res.ok;
+}
+
+render(); showToast(`Voice: "${txt}" ✓`); };
+  rec.onend=()=> btn.innerHTML='<i class="fa-solid fa-microphone text-xs"></i>';
+  rec.onerror=()=> { showToast('Voice failed, try again'); btn.innerHTML='<i class="fa-solid fa-microphone text-xs"></i>'; };
+  rec.start();
+}
+
+// WhatsApp Share
+function shareWhatsApp(id){
+  const h = hooks.find(x=>x.id===id);
+  const text = encodeURIComponent(`🔥 Viral Hook from Hookstar:\n"${getHookText(h)}"\n\nCopy template: ${h.template}\n\nTry more: https://hookstar.vercel.app`);
+  window.open(`https://wa.me/?text=${text}`, '_blank');
+  showToast('Opening WhatsApp... 📲');
+}
+function copyLink(id){
+  const url = location.href + '#hook-' + id;
+  navigator.clipboard.writeText(url); showToast('Link copied ✓');
+}
+
+// Freemium gating: 50 views/day free
+const FREE_LIMIT=50;
+function checkFreemium(){
+  const today = new Date().toDateString();
+  let data = JSON.parse(localStorage.getItem('hookstar_usage')||'{}');
+  if(data.date!==today){ data={date:today, count:0, isPro: data.isPro||false}; }
+  if(data.isPro) return true;
+  if(data.count >= FREE_LIMIT){
+    document.getElementById('proModal').classList.remove('hidden');
+    return false;
+  }
+  data.count++; localStorage.setItem('hookstar_usage', JSON.stringify(data));
+  const badge = document.getElementById('usageBadge');
+  if(badge) badge.textContent = `${data.count}/${FREE_LIMIT} free today`;
+  return true;
+}
+function activatePro(){ let d=JSON.parse(localStorage.getItem('hookstar_usage')||'{}'); d.isPro=true; localStorage.setItem('hookstar_usage', JSON.stringify(d)); document.getElementById('proModal').classList.add('hidden'); showToast('Pro activated! Unlimited access 🔓 (Demo)'); }
+function showPro(){ document.getElementById('proModal').classList.remove('hidden'); }
+
+// Auth OTP Mock
+let otpSent=false;
+function openAuth(){ document.getElementById('authModal').classList.remove('hidden'); }
+function sendOtp(){
+  const phone=document.getElementById('phoneInput').value;
+  if(phone.length<10){ showToast('Enter valid 10-digit mobile number'); return; }
+  otpSent=true; document.getElementById('otpSection').classList.remove('hidden');
+  document.getElementById('sendOtpBtn').textContent='Resend OTP';
+  showToast(`OTP sent to +91 ${phone} • Demo OTP is 1234`);
+}
+function verifyOtp(){
+  const otp=document.getElementById('otpInput').value;
+  if(otp==='1234'){ 
+    localStorage.setItem('hookstar_user', JSON.stringify({phone: document.getElementById('phoneInput').value, name:'Creator'}));
+    document.getElementById('authModal').classList.add('hidden');
+    document.getElementById('userBadge').textContent='✓ Logged in';
+    document.getElementById('userBadge').className='bg-green-100 border border-green-200 text-green-700 text-[11px] font-bold px-2.5 py-1 rounded-full';
+    showToast('Logged in successfully ✓ Welcome to Hookstar!');
+    updateAuthUI();
+  } else { showToast('Wrong OTP. Try 1234 for demo'); }
+}
+function updateAuthUI(){
+  const u=JSON.parse(localStorage.getItem('hookstar_user')||'null');
+  if(u){ document.getElementById('authBtn').textContent='✓ ' + u.phone; }
+}
+updateAuthUI();
+
+// Override openDetail to check freemium
+const _origOpenDetail = openDetail;
+openDetail = function(id){
+  if(!checkFreemium()) return;
+  _origOpenDetail(id);
+}
+
+// Hook original cardHTML to add whatsapp button inside detail? We'll add buttons in modal dynamically
+
+
+// AI Hook Generator (Local demo + Real OpenAI via /api/generate)
+async function generateAIHooks(){
+  const topic = document.getElementById('aiTopic').value.trim();
+  const lang = document.getElementById('aiLang').value;
+  const cat = document.getElementById('aiCategory').value;
+  if(!topic){ showToast('Enter a topic first (e.g. saree, gym)'); return; }
+  const btn = document.getElementById('aiBtn');
+  btn.textContent='⏳ Generating...'; btn.disabled=true;
+  const results = document.getElementById('aiResults');
+  results.classList.remove('hidden'); results.innerHTML='<div class="text-center py-4 text-sm text-slate-500">Generating viral hooks with AI...</div>';
+  
+  // Try real API if available, else fallback to local templates
+  let hooks = null;
+  try {
+    const res = await fetch('/api/generate', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({topic, lang, cat})});
+    if(res.ok){ const data = await res.json(); if(data.hooks) hooks = data.hooks; }
+  } catch(e){}
+
+  if(!hooks){
+    // Local demo generation - 5 templates
+    const templates = [
+      `Ye 1 galti mat karo warna ${topic} fail ho jayega!`,
+      `Wait for it... ${topic} ka price sunke shock ho jaoge 😱`,
+      `POV: Sharma ji ka ladka finally ${topic} se wapas aaya 😭`,
+      `${topic} ka ye secret koi nahi batata 🤫`,
+      `1 din me ${topic} se 10k kaise kamaye? Ye dekho!`
+    ];
+    // Translate if bhojpuri/tamil etc - simple prefix
+    const langMap = { Bhojpuri: 'Are la la! ', Tamil: 'Chennai ponnu... ', Telugu: 'Telugu ammai... ' };
+    hooks = templates.map((h,i)=> {
+      let txt = h;
+      if(lang==='Bhojpuri' && i===0) txt = `ई 1 गलती मत करीं ना त ${topic} फेल हो जाई!`;
+      if(lang==='Bhojpuri' && i===1) txt = `रुकीं... ${topic} के दाम सुन के शॉक हो जाइब 😱`;
+      if(lang==='Tamil' && langMap[lang]) txt = langMap[lang] + h;
+      return {text: txt, why: `Curiosity + ${cat} • Works for ${lang}`, template: txt.replace(topic, '[YOUR TOPIC]')};
+    });
+  }
+  
+  results.innerHTML = hooks.map((h, i)=> `
+    <div class="border-2 border-slate-100 rounded-xl p-3 hover:border-purple-200 bg-gradient-to-r from-white to-purple-50/50">
+      <div class="flex justify-between items-start gap-2">
+        <p class="font-bold text-sm flex-1">"${h.text}"</p>
+        <span class="text-[10px] bg-purple-600 text-white px-2 py-0.5 rounded-full">${lang}</span>
+      </div>
+      <p class="text-xs text-slate-600 mt-1">${h.why}</p>
+      <div class="flex gap-2 mt-2">
+        <button onclick="navigator.clipboard.writeText('${h.text.replace(/'/g, "\'")}'); showToast('Copied ✓')" class="text-xs bg-slate-900 text-white px-3 py-1.5 rounded-full font-bold">Copy</button>
+        <button onclick="document.getElementById('aiModal').classList.add('hidden'); document.getElementById('searchInput').value='${h.text.split(' ').slice(0,3).join(' ')}'; searchQ='${h.text.split(' ').slice(0,2).join(' ')}'; render(); showToast('Searching similar hooks...')" class="text-xs border bg-white px-3 py-1.5 rounded-full font-bold">Find Similar</button>
+        <button onclick="shareWhatsAppAI('${h.text.replace(/'/g, "\'")}')" class="text-xs bg-green-500 text-white px-3 py-1.5 rounded-full font-bold"><i class="fa-brands fa-whatsapp"></i> Share</button>
+      </div>
+    </div>
+  `).join('');
+  btn.textContent='✨ Generate 5 Hooks'; btn.disabled=false;
+  showToast('5 hooks generated ✓');
+}
+function shareWhatsAppAI(text){
+  const url = encodeURIComponent(`🔥 AI Hook from Hookstar:\n"${text}"\n\nTry Hookstar: https://hookstar.vercel.app`);
+  window.open(`https://wa.me/?text=${url}`, '_blank');
+}
+
+// Razorpay Real Integration (needs RAZORPAY_KEY_ID)
+function openRazorpay(){
+  const key = window.RAZORPAY_KEY_ID || 'rzp_test_demo';
+  if(key==='rzp_test_demo'){
+    // demo fallback
+    activatePro(); return;
+  }
+  const options = {
+    key: key,
+    amount: 19900,
+    currency: 'INR',
+    name: 'Hookstar Pro',
+    description: 'Unlimited hooks & downloads',
+    handler: function(resp){ 
+      localStorage.setItem('hookstar_payment', JSON.stringify(resp));
+      activatePro(); showToast('Payment success ✓ Pro activated!');
+      // TODO: verify on server via /api/verify
+    },
+    prefill: { contact: JSON.parse(localStorage.getItem('hookstar_user')||'{}').phone || '' }
+  };
+  const rzp = new Razorpay(options); rzp.open();
+}
+// MSG91 Real OTP (needs MSG91_AUTH_KEY on server)
+async function sendRealOtp(phone){
+  // This calls your serverless function /api/send-otp which uses MSG91
+  const res = await fetch('/api/send-otp', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({phone})});
+  return res.ok;
+}
+
+render(); document.getElementById('library').scrollIntoView({behavior:'smooth'}); }
+function loadMore(){ visible+=12; 
+// === ENHANCEMENTS FOR FULL APP ===
+// PWA Install
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt=e; document.getElementById('installBtn')?.classList.remove('hidden'); });
+function installPWA(){ if(deferredPrompt){ deferredPrompt.prompt(); } else { showToast('To install: Chrome menu → Add to Home Screen 📲'); } }
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('/sw.js'); }
+
+// Voice Search (Web Speech API)
+function startVoice(){
+  const btn = document.getElementById('voiceBtn');
+  if(!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)){ showToast('Voice not supported on this browser, please type 🙏'); return; }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const rec = new SR(); rec.lang='hi-IN'; rec.interimResults=false;
+  rec.onstart=()=>{ btn.innerHTML='<i class="fa-solid fa-stop text-red-600 animate-pulse"></i>'; showToast('Bolo... Sun raha hu 🎤'); };
+  rec.onresult=e=>{ const txt=e.results[0][0].transcript; document.getElementById('searchInput').value=txt; searchQ=txt; visible=12; 
+// AI Hook Generator (Local demo + Real OpenAI via /api/generate)
+async function generateAIHooks(){
+  const topic = document.getElementById('aiTopic').value.trim();
+  const lang = document.getElementById('aiLang').value;
+  const cat = document.getElementById('aiCategory').value;
+  if(!topic){ showToast('Enter a topic first (e.g. saree, gym)'); return; }
+  const btn = document.getElementById('aiBtn');
+  btn.textContent='⏳ Generating...'; btn.disabled=true;
+  const results = document.getElementById('aiResults');
+  results.classList.remove('hidden'); results.innerHTML='<div class="text-center py-4 text-sm text-slate-500">Generating viral hooks with AI...</div>';
+  
+  // Try real API if available, else fallback to local templates
+  let hooks = null;
+  try {
+    const res = await fetch('/api/generate', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({topic, lang, cat})});
+    if(res.ok){ const data = await res.json(); if(data.hooks) hooks = data.hooks; }
+  } catch(e){}
+
+  if(!hooks){
+    // Local demo generation - 5 templates
+    const templates = [
+      `Ye 1 galti mat karo warna ${topic} fail ho jayega!`,
+      `Wait for it... ${topic} ka price sunke shock ho jaoge 😱`,
+      `POV: Sharma ji ka ladka finally ${topic} se wapas aaya 😭`,
+      `${topic} ka ye secret koi nahi batata 🤫`,
+      `1 din me ${topic} se 10k kaise kamaye? Ye dekho!`
+    ];
+    // Translate if bhojpuri/tamil etc - simple prefix
+    const langMap = { Bhojpuri: 'Are la la! ', Tamil: 'Chennai ponnu... ', Telugu: 'Telugu ammai... ' };
+    hooks = templates.map((h,i)=> {
+      let txt = h;
+      if(lang==='Bhojpuri' && i===0) txt = `ई 1 गलती मत करीं ना त ${topic} फेल हो जाई!`;
+      if(lang==='Bhojpuri' && i===1) txt = `रुकीं... ${topic} के दाम सुन के शॉक हो जाइब 😱`;
+      if(lang==='Tamil' && langMap[lang]) txt = langMap[lang] + h;
+      return {text: txt, why: `Curiosity + ${cat} • Works for ${lang}`, template: txt.replace(topic, '[YOUR TOPIC]')};
+    });
+  }
+  
+  results.innerHTML = hooks.map((h, i)=> `
+    <div class="border-2 border-slate-100 rounded-xl p-3 hover:border-purple-200 bg-gradient-to-r from-white to-purple-50/50">
+      <div class="flex justify-between items-start gap-2">
+        <p class="font-bold text-sm flex-1">"${h.text}"</p>
+        <span class="text-[10px] bg-purple-600 text-white px-2 py-0.5 rounded-full">${lang}</span>
+      </div>
+      <p class="text-xs text-slate-600 mt-1">${h.why}</p>
+      <div class="flex gap-2 mt-2">
+        <button onclick="navigator.clipboard.writeText('${h.text.replace(/'/g, "\'")}'); showToast('Copied ✓')" class="text-xs bg-slate-900 text-white px-3 py-1.5 rounded-full font-bold">Copy</button>
+        <button onclick="document.getElementById('aiModal').classList.add('hidden'); document.getElementById('searchInput').value='${h.text.split(' ').slice(0,3).join(' ')}'; searchQ='${h.text.split(' ').slice(0,2).join(' ')}'; render(); showToast('Searching similar hooks...')" class="text-xs border bg-white px-3 py-1.5 rounded-full font-bold">Find Similar</button>
+        <button onclick="shareWhatsAppAI('${h.text.replace(/'/g, "\'")}')" class="text-xs bg-green-500 text-white px-3 py-1.5 rounded-full font-bold"><i class="fa-brands fa-whatsapp"></i> Share</button>
+      </div>
+    </div>
+  `).join('');
+  btn.textContent='✨ Generate 5 Hooks'; btn.disabled=false;
+  showToast('5 hooks generated ✓');
+}
+function shareWhatsAppAI(text){
+  const url = encodeURIComponent(`🔥 AI Hook from Hookstar:\n"${text}"\n\nTry Hookstar: https://hookstar.vercel.app`);
+  window.open(`https://wa.me/?text=${url}`, '_blank');
+}
+
+// Razorpay Real Integration (needs RAZORPAY_KEY_ID)
+function openRazorpay(){
+  const key = window.RAZORPAY_KEY_ID || 'rzp_test_demo';
+  if(key==='rzp_test_demo'){
+    // demo fallback
+    activatePro(); return;
+  }
+  const options = {
+    key: key,
+    amount: 19900,
+    currency: 'INR',
+    name: 'Hookstar Pro',
+    description: 'Unlimited hooks & downloads',
+    handler: function(resp){ 
+      localStorage.setItem('hookstar_payment', JSON.stringify(resp));
+      activatePro(); showToast('Payment success ✓ Pro activated!');
+      // TODO: verify on server via /api/verify
+    },
+    prefill: { contact: JSON.parse(localStorage.getItem('hookstar_user')||'{}').phone || '' }
+  };
+  const rzp = new Razorpay(options); rzp.open();
+}
+// MSG91 Real OTP (needs MSG91_AUTH_KEY on server)
+async function sendRealOtp(phone){
+  // This calls your serverless function /api/send-otp which uses MSG91
+  const res = await fetch('/api/send-otp', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({phone})});
+  return res.ok;
+}
+
+render(); showToast(`Voice: "${txt}" ✓`); };
+  rec.onend=()=> btn.innerHTML='<i class="fa-solid fa-microphone text-xs"></i>';
+  rec.onerror=()=> { showToast('Voice failed, try again'); btn.innerHTML='<i class="fa-solid fa-microphone text-xs"></i>'; };
+  rec.start();
+}
+
+// WhatsApp Share
+function shareWhatsApp(id){
+  const h = hooks.find(x=>x.id===id);
+  const text = encodeURIComponent(`🔥 Viral Hook from Hookstar:\n"${getHookText(h)}"\n\nCopy template: ${h.template}\n\nTry more: https://hookstar.vercel.app`);
+  window.open(`https://wa.me/?text=${text}`, '_blank');
+  showToast('Opening WhatsApp... 📲');
+}
+function copyLink(id){
+  const url = location.href + '#hook-' + id;
+  navigator.clipboard.writeText(url); showToast('Link copied ✓');
+}
+
+// Freemium gating: 50 views/day free
+const FREE_LIMIT=50;
+function checkFreemium(){
+  const today = new Date().toDateString();
+  let data = JSON.parse(localStorage.getItem('hookstar_usage')||'{}');
+  if(data.date!==today){ data={date:today, count:0, isPro: data.isPro||false}; }
+  if(data.isPro) return true;
+  if(data.count >= FREE_LIMIT){
+    document.getElementById('proModal').classList.remove('hidden');
+    return false;
+  }
+  data.count++; localStorage.setItem('hookstar_usage', JSON.stringify(data));
+  const badge = document.getElementById('usageBadge');
+  if(badge) badge.textContent = `${data.count}/${FREE_LIMIT} free today`;
+  return true;
+}
+function activatePro(){ let d=JSON.parse(localStorage.getItem('hookstar_usage')||'{}'); d.isPro=true; localStorage.setItem('hookstar_usage', JSON.stringify(d)); document.getElementById('proModal').classList.add('hidden'); showToast('Pro activated! Unlimited access 🔓 (Demo)'); }
+function showPro(){ document.getElementById('proModal').classList.remove('hidden'); }
+
+// Auth OTP Mock
+let otpSent=false;
+function openAuth(){ document.getElementById('authModal').classList.remove('hidden'); }
+function sendOtp(){
+  const phone=document.getElementById('phoneInput').value;
+  if(phone.length<10){ showToast('Enter valid 10-digit mobile number'); return; }
+  otpSent=true; document.getElementById('otpSection').classList.remove('hidden');
+  document.getElementById('sendOtpBtn').textContent='Resend OTP';
+  showToast(`OTP sent to +91 ${phone} • Demo OTP is 1234`);
+}
+function verifyOtp(){
+  const otp=document.getElementById('otpInput').value;
+  if(otp==='1234'){ 
+    localStorage.setItem('hookstar_user', JSON.stringify({phone: document.getElementById('phoneInput').value, name:'Creator'}));
+    document.getElementById('authModal').classList.add('hidden');
+    document.getElementById('userBadge').textContent='✓ Logged in';
+    document.getElementById('userBadge').className='bg-green-100 border border-green-200 text-green-700 text-[11px] font-bold px-2.5 py-1 rounded-full';
+    showToast('Logged in successfully ✓ Welcome to Hookstar!');
+    updateAuthUI();
+  } else { showToast('Wrong OTP. Try 1234 for demo'); }
+}
+function updateAuthUI(){
+  const u=JSON.parse(localStorage.getItem('hookstar_user')||'null');
+  if(u){ document.getElementById('authBtn').textContent='✓ ' + u.phone; }
+}
+updateAuthUI();
+
+// Override openDetail to check freemium
+const _origOpenDetail = openDetail;
+openDetail = function(id){
+  if(!checkFreemium()) return;
+  _origOpenDetail(id);
+}
+
+// Hook original cardHTML to add whatsapp button inside detail? We'll add buttons in modal dynamically
+
+
+// AI Hook Generator (Local demo + Real OpenAI via /api/generate)
+async function generateAIHooks(){
+  const topic = document.getElementById('aiTopic').value.trim();
+  const lang = document.getElementById('aiLang').value;
+  const cat = document.getElementById('aiCategory').value;
+  if(!topic){ showToast('Enter a topic first (e.g. saree, gym)'); return; }
+  const btn = document.getElementById('aiBtn');
+  btn.textContent='⏳ Generating...'; btn.disabled=true;
+  const results = document.getElementById('aiResults');
+  results.classList.remove('hidden'); results.innerHTML='<div class="text-center py-4 text-sm text-slate-500">Generating viral hooks with AI...</div>';
+  
+  // Try real API if available, else fallback to local templates
+  let hooks = null;
+  try {
+    const res = await fetch('/api/generate', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({topic, lang, cat})});
+    if(res.ok){ const data = await res.json(); if(data.hooks) hooks = data.hooks; }
+  } catch(e){}
+
+  if(!hooks){
+    // Local demo generation - 5 templates
+    const templates = [
+      `Ye 1 galti mat karo warna ${topic} fail ho jayega!`,
+      `Wait for it... ${topic} ka price sunke shock ho jaoge 😱`,
+      `POV: Sharma ji ka ladka finally ${topic} se wapas aaya 😭`,
+      `${topic} ka ye secret koi nahi batata 🤫`,
+      `1 din me ${topic} se 10k kaise kamaye? Ye dekho!`
+    ];
+    // Translate if bhojpuri/tamil etc - simple prefix
+    const langMap = { Bhojpuri: 'Are la la! ', Tamil: 'Chennai ponnu... ', Telugu: 'Telugu ammai... ' };
+    hooks = templates.map((h,i)=> {
+      let txt = h;
+      if(lang==='Bhojpuri' && i===0) txt = `ई 1 गलती मत करीं ना त ${topic} फेल हो जाई!`;
+      if(lang==='Bhojpuri' && i===1) txt = `रुकीं... ${topic} के दाम सुन के शॉक हो जाइब 😱`;
+      if(lang==='Tamil' && langMap[lang]) txt = langMap[lang] + h;
+      return {text: txt, why: `Curiosity + ${cat} • Works for ${lang}`, template: txt.replace(topic, '[YOUR TOPIC]')};
+    });
+  }
+  
+  results.innerHTML = hooks.map((h, i)=> `
+    <div class="border-2 border-slate-100 rounded-xl p-3 hover:border-purple-200 bg-gradient-to-r from-white to-purple-50/50">
+      <div class="flex justify-between items-start gap-2">
+        <p class="font-bold text-sm flex-1">"${h.text}"</p>
+        <span class="text-[10px] bg-purple-600 text-white px-2 py-0.5 rounded-full">${lang}</span>
+      </div>
+      <p class="text-xs text-slate-600 mt-1">${h.why}</p>
+      <div class="flex gap-2 mt-2">
+        <button onclick="navigator.clipboard.writeText('${h.text.replace(/'/g, "\'")}'); showToast('Copied ✓')" class="text-xs bg-slate-900 text-white px-3 py-1.5 rounded-full font-bold">Copy</button>
+        <button onclick="document.getElementById('aiModal').classList.add('hidden'); document.getElementById('searchInput').value='${h.text.split(' ').slice(0,3).join(' ')}'; searchQ='${h.text.split(' ').slice(0,2).join(' ')}'; render(); showToast('Searching similar hooks...')" class="text-xs border bg-white px-3 py-1.5 rounded-full font-bold">Find Similar</button>
+        <button onclick="shareWhatsAppAI('${h.text.replace(/'/g, "\'")}')" class="text-xs bg-green-500 text-white px-3 py-1.5 rounded-full font-bold"><i class="fa-brands fa-whatsapp"></i> Share</button>
+      </div>
+    </div>
+  `).join('');
+  btn.textContent='✨ Generate 5 Hooks'; btn.disabled=false;
+  showToast('5 hooks generated ✓');
+}
+function shareWhatsAppAI(text){
+  const url = encodeURIComponent(`🔥 AI Hook from Hookstar:\n"${text}"\n\nTry Hookstar: https://hookstar.vercel.app`);
+  window.open(`https://wa.me/?text=${url}`, '_blank');
+}
+
+// Razorpay Real Integration (needs RAZORPAY_KEY_ID)
+function openRazorpay(){
+  const key = window.RAZORPAY_KEY_ID || 'rzp_test_demo';
+  if(key==='rzp_test_demo'){
+    // demo fallback
+    activatePro(); return;
+  }
+  const options = {
+    key: key,
+    amount: 19900,
+    currency: 'INR',
+    name: 'Hookstar Pro',
+    description: 'Unlimited hooks & downloads',
+    handler: function(resp){ 
+      localStorage.setItem('hookstar_payment', JSON.stringify(resp));
+      activatePro(); showToast('Payment success ✓ Pro activated!');
+      // TODO: verify on server via /api/verify
+    },
+    prefill: { contact: JSON.parse(localStorage.getItem('hookstar_user')||'{}').phone || '' }
+  };
+  const rzp = new Razorpay(options); rzp.open();
+}
+// MSG91 Real OTP (needs MSG91_AUTH_KEY on server)
+async function sendRealOtp(phone){
+  // This calls your serverless function /api/send-otp which uses MSG91
+  const res = await fetch('/api/send-otp', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({phone})});
+  return res.ok;
+}
+
+render(); }
+function toggleMore(){
+  const el=document.getElementById('moreFilters');
+  const isHidden = el.classList.contains('hidden');
+  el.classList.toggle('hidden');
+  document.getElementById('moreText').textContent = isHidden ? '<span data-t="less_btn">Show Less ▲</span>' : '<span data-t="more_btn">More Filters (Ease / Time / Style) • 3 more</span>';
+  document.getElementById('moreChevron').className = isHidden ? 'fa-solid fa-chevron-up text-xs' : 'fa-solid fa-chevron-down text-xs';
+}
+function clearAll(){
+  filters = {platform:'all', lang:'all', region:'all', category:'all', type:'all', difficulty:'all', time:'all'};
+  searchQ=''; document.getElementById('searchInput').value='';
+  document.querySelectorAll('.chip').forEach(b=>{
+    const f=b.dataset.filter, v=b.dataset.value;
+    if(v==='all'){ b.classList.add('active','border-slate-900'); b.classList.remove('border-slate-200','border-amber-200','border-green-200','border-red-200'); }
+    else{ b.classList.remove('active','border-slate-900'); b.classList.add('border-slate-200'); }
+  });
+  // fix colored chips border
+  visible=12; 
+// === ENHANCEMENTS FOR FULL APP ===
+// PWA Install
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt=e; document.getElementById('installBtn')?.classList.remove('hidden'); });
+function installPWA(){ if(deferredPrompt){ deferredPrompt.prompt(); } else { showToast('To install: Chrome menu → Add to Home Screen 📲'); } }
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('/sw.js'); }
+
+// Voice Search (Web Speech API)
+function startVoice(){
+  const btn = document.getElementById('voiceBtn');
+  if(!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)){ showToast('Voice not supported on this browser, please type 🙏'); return; }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const rec = new SR(); rec.lang='hi-IN'; rec.interimResults=false;
+  rec.onstart=()=>{ btn.innerHTML='<i class="fa-solid fa-stop text-red-600 animate-pulse"></i>'; showToast('Bolo... Sun raha hu 🎤'); };
+  rec.onresult=e=>{ const txt=e.results[0][0].transcript; document.getElementById('searchInput').value=txt; searchQ=txt; visible=12; 
+// AI Hook Generator (Local demo + Real OpenAI via /api/generate)
+async function generateAIHooks(){
+  const topic = document.getElementById('aiTopic').value.trim();
+  const lang = document.getElementById('aiLang').value;
+  const cat = document.getElementById('aiCategory').value;
+  if(!topic){ showToast('Enter a topic first (e.g. saree, gym)'); return; }
+  const btn = document.getElementById('aiBtn');
+  btn.textContent='⏳ Generating...'; btn.disabled=true;
+  const results = document.getElementById('aiResults');
+  results.classList.remove('hidden'); results.innerHTML='<div class="text-center py-4 text-sm text-slate-500">Generating viral hooks with AI...</div>';
+  
+  // Try real API if available, else fallback to local templates
+  let hooks = null;
+  try {
+    const res = await fetch('/api/generate', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({topic, lang, cat})});
+    if(res.ok){ const data = await res.json(); if(data.hooks) hooks = data.hooks; }
+  } catch(e){}
+
+  if(!hooks){
+    // Local demo generation - 5 templates
+    const templates = [
+      `Ye 1 galti mat karo warna ${topic} fail ho jayega!`,
+      `Wait for it... ${topic} ka price sunke shock ho jaoge 😱`,
+      `POV: Sharma ji ka ladka finally ${topic} se wapas aaya 😭`,
+      `${topic} ka ye secret koi nahi batata 🤫`,
+      `1 din me ${topic} se 10k kaise kamaye? Ye dekho!`
+    ];
+    // Translate if bhojpuri/tamil etc - simple prefix
+    const langMap = { Bhojpuri: 'Are la la! ', Tamil: 'Chennai ponnu... ', Telugu: 'Telugu ammai... ' };
+    hooks = templates.map((h,i)=> {
+      let txt = h;
+      if(lang==='Bhojpuri' && i===0) txt = `ई 1 गलती मत करीं ना त ${topic} फेल हो जाई!`;
+      if(lang==='Bhojpuri' && i===1) txt = `रुकीं... ${topic} के दाम सुन के शॉक हो जाइब 😱`;
+      if(lang==='Tamil' && langMap[lang]) txt = langMap[lang] + h;
+      return {text: txt, why: `Curiosity + ${cat} • Works for ${lang}`, template: txt.replace(topic, '[YOUR TOPIC]')};
+    });
+  }
+  
+  results.innerHTML = hooks.map((h, i)=> `
+    <div class="border-2 border-slate-100 rounded-xl p-3 hover:border-purple-200 bg-gradient-to-r from-white to-purple-50/50">
+      <div class="flex justify-between items-start gap-2">
+        <p class="font-bold text-sm flex-1">"${h.text}"</p>
+        <span class="text-[10px] bg-purple-600 text-white px-2 py-0.5 rounded-full">${lang}</span>
+      </div>
+      <p class="text-xs text-slate-600 mt-1">${h.why}</p>
+      <div class="flex gap-2 mt-2">
+        <button onclick="navigator.clipboard.writeText('${h.text.replace(/'/g, "\'")}'); showToast('Copied ✓')" class="text-xs bg-slate-900 text-white px-3 py-1.5 rounded-full font-bold">Copy</button>
+        <button onclick="document.getElementById('aiModal').classList.add('hidden'); document.getElementById('searchInput').value='${h.text.split(' ').slice(0,3).join(' ')}'; searchQ='${h.text.split(' ').slice(0,2).join(' ')}'; render(); showToast('Searching similar hooks...')" class="text-xs border bg-white px-3 py-1.5 rounded-full font-bold">Find Similar</button>
+        <button onclick="shareWhatsAppAI('${h.text.replace(/'/g, "\'")}')" class="text-xs bg-green-500 text-white px-3 py-1.5 rounded-full font-bold"><i class="fa-brands fa-whatsapp"></i> Share</button>
+      </div>
+    </div>
+  `).join('');
+  btn.textContent='✨ Generate 5 Hooks'; btn.disabled=false;
+  showToast('5 hooks generated ✓');
+}
+function shareWhatsAppAI(text){
+  const url = encodeURIComponent(`🔥 AI Hook from Hookstar:\n"${text}"\n\nTry Hookstar: https://hookstar.vercel.app`);
+  window.open(`https://wa.me/?text=${url}`, '_blank');
+}
+
+// Razorpay Real Integration (needs RAZORPAY_KEY_ID)
+function openRazorpay(){
+  const key = window.RAZORPAY_KEY_ID || 'rzp_test_demo';
+  if(key==='rzp_test_demo'){
+    // demo fallback
+    activatePro(); return;
+  }
+  const options = {
+    key: key,
+    amount: 19900,
+    currency: 'INR',
+    name: 'Hookstar Pro',
+    description: 'Unlimited hooks & downloads',
+    handler: function(resp){ 
+      localStorage.setItem('hookstar_payment', JSON.stringify(resp));
+      activatePro(); showToast('Payment success ✓ Pro activated!');
+      // TODO: verify on server via /api/verify
+    },
+    prefill: { contact: JSON.parse(localStorage.getItem('hookstar_user')||'{}').phone || '' }
+  };
+  const rzp = new Razorpay(options); rzp.open();
+}
+// MSG91 Real OTP (needs MSG91_AUTH_KEY on server)
+async function sendRealOtp(phone){
+  // This calls your serverless function /api/send-otp which uses MSG91
+  const res = await fetch('/api/send-otp', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({phone})});
+  return res.ok;
+}
+
+render(); showToast(`Voice: "${txt}" ✓`); };
+  rec.onend=()=> btn.innerHTML='<i class="fa-solid fa-microphone text-xs"></i>';
+  rec.onerror=()=> { showToast('Voice failed, try again'); btn.innerHTML='<i class="fa-solid fa-microphone text-xs"></i>'; };
+  rec.start();
+}
+
+// WhatsApp Share
+function shareWhatsApp(id){
+  const h = hooks.find(x=>x.id===id);
+  const text = encodeURIComponent(`🔥 Viral Hook from Hookstar:\n"${getHookText(h)}"\n\nCopy template: ${h.template}\n\nTry more: https://hookstar.vercel.app`);
+  window.open(`https://wa.me/?text=${text}`, '_blank');
+  showToast('Opening WhatsApp... 📲');
+}
+function copyLink(id){
+  const url = location.href + '#hook-' + id;
+  navigator.clipboard.writeText(url); showToast('Link copied ✓');
+}
+
+// Freemium gating: 50 views/day free
+const FREE_LIMIT=50;
+function checkFreemium(){
+  const today = new Date().toDateString();
+  let data = JSON.parse(localStorage.getItem('hookstar_usage')||'{}');
+  if(data.date!==today){ data={date:today, count:0, isPro: data.isPro||false}; }
+  if(data.isPro) return true;
+  if(data.count >= FREE_LIMIT){
+    document.getElementById('proModal').classList.remove('hidden');
+    return false;
+  }
+  data.count++; localStorage.setItem('hookstar_usage', JSON.stringify(data));
+  const badge = document.getElementById('usageBadge');
+  if(badge) badge.textContent = `${data.count}/${FREE_LIMIT} free today`;
+  return true;
+}
+function activatePro(){ let d=JSON.parse(localStorage.getItem('hookstar_usage')||'{}'); d.isPro=true; localStorage.setItem('hookstar_usage', JSON.stringify(d)); document.getElementById('proModal').classList.add('hidden'); showToast('Pro activated! Unlimited access 🔓 (Demo)'); }
+function showPro(){ document.getElementById('proModal').classList.remove('hidden'); }
+
+// Auth OTP Mock
+let otpSent=false;
+function openAuth(){ document.getElementById('authModal').classList.remove('hidden'); }
+function sendOtp(){
+  const phone=document.getElementById('phoneInput').value;
+  if(phone.length<10){ showToast('Enter valid 10-digit mobile number'); return; }
+  otpSent=true; document.getElementById('otpSection').classList.remove('hidden');
+  document.getElementById('sendOtpBtn').textContent='Resend OTP';
+  showToast(`OTP sent to +91 ${phone} • Demo OTP is 1234`);
+}
+function verifyOtp(){
+  const otp=document.getElementById('otpInput').value;
+  if(otp==='1234'){ 
+    localStorage.setItem('hookstar_user', JSON.stringify({phone: document.getElementById('phoneInput').value, name:'Creator'}));
+    document.getElementById('authModal').classList.add('hidden');
+    document.getElementById('userBadge').textContent='✓ Logged in';
+    document.getElementById('userBadge').className='bg-green-100 border border-green-200 text-green-700 text-[11px] font-bold px-2.5 py-1 rounded-full';
+    showToast('Logged in successfully ✓ Welcome to Hookstar!');
+    updateAuthUI();
+  } else { showToast('Wrong OTP. Try 1234 for demo'); }
+}
+function updateAuthUI(){
+  const u=JSON.parse(localStorage.getItem('hookstar_user')||'null');
+  if(u){ document.getElementById('authBtn').textContent='✓ ' + u.phone; }
+}
+updateAuthUI();
+
+// Override openDetail to check freemium
+const _origOpenDetail = openDetail;
+openDetail = function(id){
+  if(!checkFreemium()) return;
+  _origOpenDetail(id);
+}
+
+// Hook original cardHTML to add whatsapp button inside detail? We'll add buttons in modal dynamically
+
+
+// AI Hook Generator (Local demo + Real OpenAI via /api/generate)
+async function generateAIHooks(){
+  const topic = document.getElementById('aiTopic').value.trim();
+  const lang = document.getElementById('aiLang').value;
+  const cat = document.getElementById('aiCategory').value;
+  if(!topic){ showToast('Enter a topic first (e.g. saree, gym)'); return; }
+  const btn = document.getElementById('aiBtn');
+  btn.textContent='⏳ Generating...'; btn.disabled=true;
+  const results = document.getElementById('aiResults');
+  results.classList.remove('hidden'); results.innerHTML='<div class="text-center py-4 text-sm text-slate-500">Generating viral hooks with AI...</div>';
+  
+  // Try real API if available, else fallback to local templates
+  let hooks = null;
+  try {
+    const res = await fetch('/api/generate', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({topic, lang, cat})});
+    if(res.ok){ const data = await res.json(); if(data.hooks) hooks = data.hooks; }
+  } catch(e){}
+
+  if(!hooks){
+    // Local demo generation - 5 templates
+    const templates = [
+      `Ye 1 galti mat karo warna ${topic} fail ho jayega!`,
+      `Wait for it... ${topic} ka price sunke shock ho jaoge 😱`,
+      `POV: Sharma ji ka ladka finally ${topic} se wapas aaya 😭`,
+      `${topic} ka ye secret koi nahi batata 🤫`,
+      `1 din me ${topic} se 10k kaise kamaye? Ye dekho!`
+    ];
+    // Translate if bhojpuri/tamil etc - simple prefix
+    const langMap = { Bhojpuri: 'Are la la! ', Tamil: 'Chennai ponnu... ', Telugu: 'Telugu ammai... ' };
+    hooks = templates.map((h,i)=> {
+      let txt = h;
+      if(lang==='Bhojpuri' && i===0) txt = `ई 1 गलती मत करीं ना त ${topic} फेल हो जाई!`;
+      if(lang==='Bhojpuri' && i===1) txt = `रुकीं... ${topic} के दाम सुन के शॉक हो जाइब 😱`;
+      if(lang==='Tamil' && langMap[lang]) txt = langMap[lang] + h;
+      return {text: txt, why: `Curiosity + ${cat} • Works for ${lang}`, template: txt.replace(topic, '[YOUR TOPIC]')};
+    });
+  }
+  
+  results.innerHTML = hooks.map((h, i)=> `
+    <div class="border-2 border-slate-100 rounded-xl p-3 hover:border-purple-200 bg-gradient-to-r from-white to-purple-50/50">
+      <div class="flex justify-between items-start gap-2">
+        <p class="font-bold text-sm flex-1">"${h.text}"</p>
+        <span class="text-[10px] bg-purple-600 text-white px-2 py-0.5 rounded-full">${lang}</span>
+      </div>
+      <p class="text-xs text-slate-600 mt-1">${h.why}</p>
+      <div class="flex gap-2 mt-2">
+        <button onclick="navigator.clipboard.writeText('${h.text.replace(/'/g, "\'")}'); showToast('Copied ✓')" class="text-xs bg-slate-900 text-white px-3 py-1.5 rounded-full font-bold">Copy</button>
+        <button onclick="document.getElementById('aiModal').classList.add('hidden'); document.getElementById('searchInput').value='${h.text.split(' ').slice(0,3).join(' ')}'; searchQ='${h.text.split(' ').slice(0,2).join(' ')}'; render(); showToast('Searching similar hooks...')" class="text-xs border bg-white px-3 py-1.5 rounded-full font-bold">Find Similar</button>
+        <button onclick="shareWhatsAppAI('${h.text.replace(/'/g, "\'")}')" class="text-xs bg-green-500 text-white px-3 py-1.5 rounded-full font-bold"><i class="fa-brands fa-whatsapp"></i> Share</button>
+      </div>
+    </div>
+  `).join('');
+  btn.textContent='✨ Generate 5 Hooks'; btn.disabled=false;
+  showToast('5 hooks generated ✓');
+}
+function shareWhatsAppAI(text){
+  const url = encodeURIComponent(`🔥 AI Hook from Hookstar:\n"${text}"\n\nTry Hookstar: https://hookstar.vercel.app`);
+  window.open(`https://wa.me/?text=${url}`, '_blank');
+}
+
+// Razorpay Real Integration (needs RAZORPAY_KEY_ID)
+function openRazorpay(){
+  const key = window.RAZORPAY_KEY_ID || 'rzp_test_demo';
+  if(key==='rzp_test_demo'){
+    // demo fallback
+    activatePro(); return;
+  }
+  const options = {
+    key: key,
+    amount: 19900,
+    currency: 'INR',
+    name: 'Hookstar Pro',
+    description: 'Unlimited hooks & downloads',
+    handler: function(resp){ 
+      localStorage.setItem('hookstar_payment', JSON.stringify(resp));
+      activatePro(); showToast('Payment success ✓ Pro activated!');
+      // TODO: verify on server via /api/verify
+    },
+    prefill: { contact: JSON.parse(localStorage.getItem('hookstar_user')||'{}').phone || '' }
+  };
+  const rzp = new Razorpay(options); rzp.open();
+}
+// MSG91 Real OTP (needs MSG91_AUTH_KEY on server)
+async function sendRealOtp(phone){
+  // This calls your serverless function /api/send-otp which uses MSG91
+  const res = await fetch('/api/send-otp', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({phone})});
+  return res.ok;
+}
+
+render();
+}
+function updateActive(){
+  const active = [];
+  Object.entries(filters).forEach(([k,v])=>{ if(v!=='all') active.push(`${k}: ${v}`); });
+  if(searchQ) active.push(`search: "${searchQ}"`);
+  const box=document.getElementById('activeBox');
+  const tags=document.getElementById('activeTags');
+  const clearBtn=document.getElementById('clearBtn');
+  if(active.length>0){
+    box.classList.remove('hidden'); clearBtn.classList.remove('hidden');
+    tags.innerHTML = active.map(a=>`<span class="bg-white text-slate-900 text-xs font-bold px-2.5 py-1 rounded-full">${a}</span>`).join('');
+  } else {
+    box.classList.add('hidden'); clearBtn.classList.add('hidden');
+    tags.innerHTML='';
+  }
+}
+document.getElementById('searchInput').addEventListener('keydown', e=>{ if(e.key==='Enter') doSearch(); });
+document.querySelectorAll('.chip').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    const f=btn.dataset.filter, v=btn.dataset.value;
+    if(!f) return;
+    filters[f]=v;
+    document.querySelectorAll(`.chip[data-filter="${f}"]`).forEach(b=>{
+      b.classList.remove('active','border-slate-900','bg-slate-900','text-white');
+      // restore original border
+      if(!b.classList.contains('bg-amber-50') && !b.classList.contains('bg-green-50') && !b.classList.contains('bg-red-50')) b.classList.add('border-slate-200');
+    });
+    btn.classList.add('active');
+    btn.classList.remove('border-slate-200','border-amber-200','border-green-200','border-red-200');
+    btn.classList.add('border-slate-900');
+    visible=12; 
+// === ENHANCEMENTS FOR FULL APP ===
+// PWA Install
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt=e; document.getElementById('installBtn')?.classList.remove('hidden'); });
+function installPWA(){ if(deferredPrompt){ deferredPrompt.prompt(); } else { showToast('To install: Chrome menu → Add to Home Screen 📲'); } }
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('/sw.js'); }
+
+// Voice Search (Web Speech API)
+function startVoice(){
+  const btn = document.getElementById('voiceBtn');
+  if(!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)){ showToast('Voice not supported on this browser, please type 🙏'); return; }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const rec = new SR(); rec.lang='hi-IN'; rec.interimResults=false;
+  rec.onstart=()=>{ btn.innerHTML='<i class="fa-solid fa-stop text-red-600 animate-pulse"></i>'; showToast('Bolo... Sun raha hu 🎤'); };
+  rec.onresult=e=>{ const txt=e.results[0][0].transcript; document.getElementById('searchInput').value=txt; searchQ=txt; visible=12; 
+// AI Hook Generator (Local demo + Real OpenAI via /api/generate)
+async function generateAIHooks(){
+  const topic = document.getElementById('aiTopic').value.trim();
+  const lang = document.getElementById('aiLang').value;
+  const cat = document.getElementById('aiCategory').value;
+  if(!topic){ showToast('Enter a topic first (e.g. saree, gym)'); return; }
+  const btn = document.getElementById('aiBtn');
+  btn.textContent='⏳ Generating...'; btn.disabled=true;
+  const results = document.getElementById('aiResults');
+  results.classList.remove('hidden'); results.innerHTML='<div class="text-center py-4 text-sm text-slate-500">Generating viral hooks with AI...</div>';
+  
+  // Try real API if available, else fallback to local templates
+  let hooks = null;
+  try {
+    const res = await fetch('/api/generate', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({topic, lang, cat})});
+    if(res.ok){ const data = await res.json(); if(data.hooks) hooks = data.hooks; }
+  } catch(e){}
+
+  if(!hooks){
+    // Local demo generation - 5 templates
+    const templates = [
+      `Ye 1 galti mat karo warna ${topic} fail ho jayega!`,
+      `Wait for it... ${topic} ka price sunke shock ho jaoge 😱`,
+      `POV: Sharma ji ka ladka finally ${topic} se wapas aaya 😭`,
+      `${topic} ka ye secret koi nahi batata 🤫`,
+      `1 din me ${topic} se 10k kaise kamaye? Ye dekho!`
+    ];
+    // Translate if bhojpuri/tamil etc - simple prefix
+    const langMap = { Bhojpuri: 'Are la la! ', Tamil: 'Chennai ponnu... ', Telugu: 'Telugu ammai... ' };
+    hooks = templates.map((h,i)=> {
+      let txt = h;
+      if(lang==='Bhojpuri' && i===0) txt = `ई 1 गलती मत करीं ना त ${topic} फेल हो जाई!`;
+      if(lang==='Bhojpuri' && i===1) txt = `रुकीं... ${topic} के दाम सुन के शॉक हो जाइब 😱`;
+      if(lang==='Tamil' && langMap[lang]) txt = langMap[lang] + h;
+      return {text: txt, why: `Curiosity + ${cat} • Works for ${lang}`, template: txt.replace(topic, '[YOUR TOPIC]')};
+    });
+  }
+  
+  results.innerHTML = hooks.map((h, i)=> `
+    <div class="border-2 border-slate-100 rounded-xl p-3 hover:border-purple-200 bg-gradient-to-r from-white to-purple-50/50">
+      <div class="flex justify-between items-start gap-2">
+        <p class="font-bold text-sm flex-1">"${h.text}"</p>
+        <span class="text-[10px] bg-purple-600 text-white px-2 py-0.5 rounded-full">${lang}</span>
+      </div>
+      <p class="text-xs text-slate-600 mt-1">${h.why}</p>
+      <div class="flex gap-2 mt-2">
+        <button onclick="navigator.clipboard.writeText('${h.text.replace(/'/g, "\'")}'); showToast('Copied ✓')" class="text-xs bg-slate-900 text-white px-3 py-1.5 rounded-full font-bold">Copy</button>
+        <button onclick="document.getElementById('aiModal').classList.add('hidden'); document.getElementById('searchInput').value='${h.text.split(' ').slice(0,3).join(' ')}'; searchQ='${h.text.split(' ').slice(0,2).join(' ')}'; render(); showToast('Searching similar hooks...')" class="text-xs border bg-white px-3 py-1.5 rounded-full font-bold">Find Similar</button>
+        <button onclick="shareWhatsAppAI('${h.text.replace(/'/g, "\'")}')" class="text-xs bg-green-500 text-white px-3 py-1.5 rounded-full font-bold"><i class="fa-brands fa-whatsapp"></i> Share</button>
+      </div>
+    </div>
+  `).join('');
+  btn.textContent='✨ Generate 5 Hooks'; btn.disabled=false;
+  showToast('5 hooks generated ✓');
+}
+function shareWhatsAppAI(text){
+  const url = encodeURIComponent(`🔥 AI Hook from Hookstar:\n"${text}"\n\nTry Hookstar: https://hookstar.vercel.app`);
+  window.open(`https://wa.me/?text=${url}`, '_blank');
+}
+
+// Razorpay Real Integration (needs RAZORPAY_KEY_ID)
+function openRazorpay(){
+  const key = window.RAZORPAY_KEY_ID || 'rzp_test_demo';
+  if(key==='rzp_test_demo'){
+    // demo fallback
+    activatePro(); return;
+  }
+  const options = {
+    key: key,
+    amount: 19900,
+    currency: 'INR',
+    name: 'Hookstar Pro',
+    description: 'Unlimited hooks & downloads',
+    handler: function(resp){ 
+      localStorage.setItem('hookstar_payment', JSON.stringify(resp));
+      activatePro(); showToast('Payment success ✓ Pro activated!');
+      // TODO: verify on server via /api/verify
+    },
+    prefill: { contact: JSON.parse(localStorage.getItem('hookstar_user')||'{}').phone || '' }
+  };
+  const rzp = new Razorpay(options); rzp.open();
+}
+// MSG91 Real OTP (needs MSG91_AUTH_KEY on server)
+async function sendRealOtp(phone){
+  // This calls your serverless function /api/send-otp which uses MSG91
+  const res = await fetch('/api/send-otp', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({phone})});
+  return res.ok;
+}
+
+render(); showToast(`Voice: "${txt}" ✓`); };
+  rec.onend=()=> btn.innerHTML='<i class="fa-solid fa-microphone text-xs"></i>';
+  rec.onerror=()=> { showToast('Voice failed, try again'); btn.innerHTML='<i class="fa-solid fa-microphone text-xs"></i>'; };
+  rec.start();
+}
+
+// WhatsApp Share
+function shareWhatsApp(id){
+  const h = hooks.find(x=>x.id===id);
+  const text = encodeURIComponent(`🔥 Viral Hook from Hookstar:\n"${getHookText(h)}"\n\nCopy template: ${h.template}\n\nTry more: https://hookstar.vercel.app`);
+  window.open(`https://wa.me/?text=${text}`, '_blank');
+  showToast('Opening WhatsApp... 📲');
+}
+function copyLink(id){
+  const url = location.href + '#hook-' + id;
+  navigator.clipboard.writeText(url); showToast('Link copied ✓');
+}
+
+// Freemium gating: 50 views/day free
+const FREE_LIMIT=50;
+function checkFreemium(){
+  const today = new Date().toDateString();
+  let data = JSON.parse(localStorage.getItem('hookstar_usage')||'{}');
+  if(data.date!==today){ data={date:today, count:0, isPro: data.isPro||false}; }
+  if(data.isPro) return true;
+  if(data.count >= FREE_LIMIT){
+    document.getElementById('proModal').classList.remove('hidden');
+    return false;
+  }
+  data.count++; localStorage.setItem('hookstar_usage', JSON.stringify(data));
+  const badge = document.getElementById('usageBadge');
+  if(badge) badge.textContent = `${data.count}/${FREE_LIMIT} free today`;
+  return true;
+}
+function activatePro(){ let d=JSON.parse(localStorage.getItem('hookstar_usage')||'{}'); d.isPro=true; localStorage.setItem('hookstar_usage', JSON.stringify(d)); document.getElementById('proModal').classList.add('hidden'); showToast('Pro activated! Unlimited access 🔓 (Demo)'); }
+function showPro(){ document.getElementById('proModal').classList.remove('hidden'); }
+
+// Auth OTP Mock
+let otpSent=false;
+function openAuth(){ document.getElementById('authModal').classList.remove('hidden'); }
+function sendOtp(){
+  const phone=document.getElementById('phoneInput').value;
+  if(phone.length<10){ showToast('Enter valid 10-digit mobile number'); return; }
+  otpSent=true; document.getElementById('otpSection').classList.remove('hidden');
+  document.getElementById('sendOtpBtn').textContent='Resend OTP';
+  showToast(`OTP sent to +91 ${phone} • Demo OTP is 1234`);
+}
+function verifyOtp(){
+  const otp=document.getElementById('otpInput').value;
+  if(otp==='1234'){ 
+    localStorage.setItem('hookstar_user', JSON.stringify({phone: document.getElementById('phoneInput').value, name:'Creator'}));
+    document.getElementById('authModal').classList.add('hidden');
+    document.getElementById('userBadge').textContent='✓ Logged in';
+    document.getElementById('userBadge').className='bg-green-100 border border-green-200 text-green-700 text-[11px] font-bold px-2.5 py-1 rounded-full';
+    showToast('Logged in successfully ✓ Welcome to Hookstar!');
+    updateAuthUI();
+  } else { showToast('Wrong OTP. Try 1234 for demo'); }
+}
+function updateAuthUI(){
+  const u=JSON.parse(localStorage.getItem('hookstar_user')||'null');
+  if(u){ document.getElementById('authBtn').textContent='✓ ' + u.phone; }
+}
+updateAuthUI();
+
+// Override openDetail to check freemium
+const _origOpenDetail = openDetail;
+openDetail = function(id){
+  if(!checkFreemium()) return;
+  _origOpenDetail(id);
+}
+
+// Hook original cardHTML to add whatsapp button inside detail? We'll add buttons in modal dynamically
+
+
+// AI Hook Generator (Local demo + Real OpenAI via /api/generate)
+async function generateAIHooks(){
+  const topic = document.getElementById('aiTopic').value.trim();
+  const lang = document.getElementById('aiLang').value;
+  const cat = document.getElementById('aiCategory').value;
+  if(!topic){ showToast('Enter a topic first (e.g. saree, gym)'); return; }
+  const btn = document.getElementById('aiBtn');
+  btn.textContent='⏳ Generating...'; btn.disabled=true;
+  const results = document.getElementById('aiResults');
+  results.classList.remove('hidden'); results.innerHTML='<div class="text-center py-4 text-sm text-slate-500">Generating viral hooks with AI...</div>';
+  
+  // Try real API if available, else fallback to local templates
+  let hooks = null;
+  try {
+    const res = await fetch('/api/generate', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({topic, lang, cat})});
+    if(res.ok){ const data = await res.json(); if(data.hooks) hooks = data.hooks; }
+  } catch(e){}
+
+  if(!hooks){
+    // Local demo generation - 5 templates
+    const templates = [
+      `Ye 1 galti mat karo warna ${topic} fail ho jayega!`,
+      `Wait for it... ${topic} ka price sunke shock ho jaoge 😱`,
+      `POV: Sharma ji ka ladka finally ${topic} se wapas aaya 😭`,
+      `${topic} ka ye secret koi nahi batata 🤫`,
+      `1 din me ${topic} se 10k kaise kamaye? Ye dekho!`
+    ];
+    // Translate if bhojpuri/tamil etc - simple prefix
+    const langMap = { Bhojpuri: 'Are la la! ', Tamil: 'Chennai ponnu... ', Telugu: 'Telugu ammai... ' };
+    hooks = templates.map((h,i)=> {
+      let txt = h;
+      if(lang==='Bhojpuri' && i===0) txt = `ई 1 गलती मत करीं ना त ${topic} फेल हो जाई!`;
+      if(lang==='Bhojpuri' && i===1) txt = `रुकीं... ${topic} के दाम सुन के शॉक हो जाइब 😱`;
+      if(lang==='Tamil' && langMap[lang]) txt = langMap[lang] + h;
+      return {text: txt, why: `Curiosity + ${cat} • Works for ${lang}`, template: txt.replace(topic, '[YOUR TOPIC]')};
+    });
+  }
+  
+  results.innerHTML = hooks.map((h, i)=> `
+    <div class="border-2 border-slate-100 rounded-xl p-3 hover:border-purple-200 bg-gradient-to-r from-white to-purple-50/50">
+      <div class="flex justify-between items-start gap-2">
+        <p class="font-bold text-sm flex-1">"${h.text}"</p>
+        <span class="text-[10px] bg-purple-600 text-white px-2 py-0.5 rounded-full">${lang}</span>
+      </div>
+      <p class="text-xs text-slate-600 mt-1">${h.why}</p>
+      <div class="flex gap-2 mt-2">
+        <button onclick="navigator.clipboard.writeText('${h.text.replace(/'/g, "\'")}'); showToast('Copied ✓')" class="text-xs bg-slate-900 text-white px-3 py-1.5 rounded-full font-bold">Copy</button>
+        <button onclick="document.getElementById('aiModal').classList.add('hidden'); document.getElementById('searchInput').value='${h.text.split(' ').slice(0,3).join(' ')}'; searchQ='${h.text.split(' ').slice(0,2).join(' ')}'; render(); showToast('Searching similar hooks...')" class="text-xs border bg-white px-3 py-1.5 rounded-full font-bold">Find Similar</button>
+        <button onclick="shareWhatsAppAI('${h.text.replace(/'/g, "\'")}')" class="text-xs bg-green-500 text-white px-3 py-1.5 rounded-full font-bold"><i class="fa-brands fa-whatsapp"></i> Share</button>
+      </div>
+    </div>
+  `).join('');
+  btn.textContent='✨ Generate 5 Hooks'; btn.disabled=false;
+  showToast('5 hooks generated ✓');
+}
+function shareWhatsAppAI(text){
+  const url = encodeURIComponent(`🔥 AI Hook from Hookstar:\n"${text}"\n\nTry Hookstar: https://hookstar.vercel.app`);
+  window.open(`https://wa.me/?text=${url}`, '_blank');
+}
+
+// Razorpay Real Integration (needs RAZORPAY_KEY_ID)
+function openRazorpay(){
+  const key = window.RAZORPAY_KEY_ID || 'rzp_test_demo';
+  if(key==='rzp_test_demo'){
+    // demo fallback
+    activatePro(); return;
+  }
+  const options = {
+    key: key,
+    amount: 19900,
+    currency: 'INR',
+    name: 'Hookstar Pro',
+    description: 'Unlimited hooks & downloads',
+    handler: function(resp){ 
+      localStorage.setItem('hookstar_payment', JSON.stringify(resp));
+      activatePro(); showToast('Payment success ✓ Pro activated!');
+      // TODO: verify on server via /api/verify
+    },
+    prefill: { contact: JSON.parse(localStorage.getItem('hookstar_user')||'{}').phone || '' }
+  };
+  const rzp = new Razorpay(options); rzp.open();
+}
+// MSG91 Real OTP (needs MSG91_AUTH_KEY on server)
+async function sendRealOtp(phone){
+  // This calls your serverless function /api/send-otp which uses MSG91
+  const res = await fetch('/api/send-otp', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({phone})});
+  return res.ok;
+}
+
+render();
+  });
+});
+
+// === ENHANCEMENTS FOR FULL APP ===
+// PWA Install
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt=e; document.getElementById('installBtn')?.classList.remove('hidden'); });
+function installPWA(){ if(deferredPrompt){ deferredPrompt.prompt(); } else { showToast('To install: Chrome menu → Add to Home Screen 📲'); } }
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('/sw.js'); }
+
+// Voice Search (Web Speech API)
+function startVoice(){
+  const btn = document.getElementById('voiceBtn');
+  if(!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)){ showToast('Voice not supported on this browser, please type 🙏'); return; }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const rec = new SR(); rec.lang='hi-IN'; rec.interimResults=false;
+  rec.onstart=()=>{ btn.innerHTML='<i class="fa-solid fa-stop text-red-600 animate-pulse"></i>'; showToast('Bolo... Sun raha hu 🎤'); };
+  rec.onresult=e=>{ const txt=e.results[0][0].transcript; document.getElementById('searchInput').value=txt; searchQ=txt; visible=12; 
+// AI Hook Generator (Local demo + Real OpenAI via /api/generate)
+async function generateAIHooks(){
+  const topic = document.getElementById('aiTopic').value.trim();
+  const lang = document.getElementById('aiLang').value;
+  const cat = document.getElementById('aiCategory').value;
+  if(!topic){ showToast('Enter a topic first (e.g. saree, gym)'); return; }
+  const btn = document.getElementById('aiBtn');
+  btn.textContent='⏳ Generating...'; btn.disabled=true;
+  const results = document.getElementById('aiResults');
+  results.classList.remove('hidden'); results.innerHTML='<div class="text-center py-4 text-sm text-slate-500">Generating viral hooks with AI...</div>';
+  
+  // Try real API if available, else fallback to local templates
+  let hooks = null;
+  try {
+    const res = await fetch('/api/generate', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({topic, lang, cat})});
+    if(res.ok){ const data = await res.json(); if(data.hooks) hooks = data.hooks; }
+  } catch(e){}
+
+  if(!hooks){
+    // Local demo generation - 5 templates
+    const templates = [
+      `Ye 1 galti mat karo warna ${topic} fail ho jayega!`,
+      `Wait for it... ${topic} ka price sunke shock ho jaoge 😱`,
+      `POV: Sharma ji ka ladka finally ${topic} se wapas aaya 😭`,
+      `${topic} ka ye secret koi nahi batata 🤫`,
+      `1 din me ${topic} se 10k kaise kamaye? Ye dekho!`
+    ];
+    // Translate if bhojpuri/tamil etc - simple prefix
+    const langMap = { Bhojpuri: 'Are la la! ', Tamil: 'Chennai ponnu... ', Telugu: 'Telugu ammai... ' };
+    hooks = templates.map((h,i)=> {
+      let txt = h;
+      if(lang==='Bhojpuri' && i===0) txt = `ई 1 गलती मत करीं ना त ${topic} फेल हो जाई!`;
+      if(lang==='Bhojpuri' && i===1) txt = `रुकीं... ${topic} के दाम सुन के शॉक हो जाइब 😱`;
+      if(lang==='Tamil' && langMap[lang]) txt = langMap[lang] + h;
+      return {text: txt, why: `Curiosity + ${cat} • Works for ${lang}`, template: txt.replace(topic, '[YOUR TOPIC]')};
+    });
+  }
+  
+  results.innerHTML = hooks.map((h, i)=> `
+    <div class="border-2 border-slate-100 rounded-xl p-3 hover:border-purple-200 bg-gradient-to-r from-white to-purple-50/50">
+      <div class="flex justify-between items-start gap-2">
+        <p class="font-bold text-sm flex-1">"${h.text}"</p>
+        <span class="text-[10px] bg-purple-600 text-white px-2 py-0.5 rounded-full">${lang}</span>
+      </div>
+      <p class="text-xs text-slate-600 mt-1">${h.why}</p>
+      <div class="flex gap-2 mt-2">
+        <button onclick="navigator.clipboard.writeText('${h.text.replace(/'/g, "\'")}'); showToast('Copied ✓')" class="text-xs bg-slate-900 text-white px-3 py-1.5 rounded-full font-bold">Copy</button>
+        <button onclick="document.getElementById('aiModal').classList.add('hidden'); document.getElementById('searchInput').value='${h.text.split(' ').slice(0,3).join(' ')}'; searchQ='${h.text.split(' ').slice(0,2).join(' ')}'; render(); showToast('Searching similar hooks...')" class="text-xs border bg-white px-3 py-1.5 rounded-full font-bold">Find Similar</button>
+        <button onclick="shareWhatsAppAI('${h.text.replace(/'/g, "\'")}')" class="text-xs bg-green-500 text-white px-3 py-1.5 rounded-full font-bold"><i class="fa-brands fa-whatsapp"></i> Share</button>
+      </div>
+    </div>
+  `).join('');
+  btn.textContent='✨ Generate 5 Hooks'; btn.disabled=false;
+  showToast('5 hooks generated ✓');
+}
+function shareWhatsAppAI(text){
+  const url = encodeURIComponent(`🔥 AI Hook from Hookstar:\n"${text}"\n\nTry Hookstar: https://hookstar.vercel.app`);
+  window.open(`https://wa.me/?text=${url}`, '_blank');
+}
+
+// Razorpay Real Integration (needs RAZORPAY_KEY_ID)
+function openRazorpay(){
+  const key = window.RAZORPAY_KEY_ID || 'rzp_test_demo';
+  if(key==='rzp_test_demo'){
+    // demo fallback
+    activatePro(); return;
+  }
+  const options = {
+    key: key,
+    amount: 19900,
+    currency: 'INR',
+    name: 'Hookstar Pro',
+    description: 'Unlimited hooks & downloads',
+    handler: function(resp){ 
+      localStorage.setItem('hookstar_payment', JSON.stringify(resp));
+      activatePro(); showToast('Payment success ✓ Pro activated!');
+      // TODO: verify on server via /api/verify
+    },
+    prefill: { contact: JSON.parse(localStorage.getItem('hookstar_user')||'{}').phone || '' }
+  };
+  const rzp = new Razorpay(options); rzp.open();
+}
+// MSG91 Real OTP (needs MSG91_AUTH_KEY on server)
+async function sendRealOtp(phone){
+  // This calls your serverless function /api/send-otp which uses MSG91
+  const res = await fetch('/api/send-otp', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({phone})});
+  return res.ok;
+}
+
+render(); showToast(`Voice: "${txt}" ✓`); };
+  rec.onend=()=> btn.innerHTML='<i class="fa-solid fa-microphone text-xs"></i>';
+  rec.onerror=()=> { showToast('Voice failed, try again'); btn.innerHTML='<i class="fa-solid fa-microphone text-xs"></i>'; };
+  rec.start();
+}
+
+// WhatsApp Share
+function shareWhatsApp(id){
+  const h = hooks.find(x=>x.id===id);
+  const text = encodeURIComponent(`🔥 Viral Hook from Hookstar:\n"${getHookText(h)}"\n\nCopy template: ${h.template}\n\nTry more: https://hookstar.vercel.app`);
+  window.open(`https://wa.me/?text=${text}`, '_blank');
+  showToast('Opening WhatsApp... 📲');
+}
+function copyLink(id){
+  const url = location.href + '#hook-' + id;
+  navigator.clipboard.writeText(url); showToast('Link copied ✓');
+}
+
+// Freemium gating: 50 views/day free
+const FREE_LIMIT=50;
+function checkFreemium(){
+  const today = new Date().toDateString();
+  let data = JSON.parse(localStorage.getItem('hookstar_usage')||'{}');
+  if(data.date!==today){ data={date:today, count:0, isPro: data.isPro||false}; }
+  if(data.isPro) return true;
+  if(data.count >= FREE_LIMIT){
+    document.getElementById('proModal').classList.remove('hidden');
+    return false;
+  }
+  data.count++; localStorage.setItem('hookstar_usage', JSON.stringify(data));
+  const badge = document.getElementById('usageBadge');
+  if(badge) badge.textContent = `${data.count}/${FREE_LIMIT} free today`;
+  return true;
+}
+function activatePro(){ let d=JSON.parse(localStorage.getItem('hookstar_usage')||'{}'); d.isPro=true; localStorage.setItem('hookstar_usage', JSON.stringify(d)); document.getElementById('proModal').classList.add('hidden'); showToast('Pro activated! Unlimited access 🔓 (Demo)'); }
+function showPro(){ document.getElementById('proModal').classList.remove('hidden'); }
+
+// Auth OTP Mock
+let otpSent=false;
+function openAuth(){ document.getElementById('authModal').classList.remove('hidden'); }
+function sendOtp(){
+  const phone=document.getElementById('phoneInput').value;
+  if(phone.length<10){ showToast('Enter valid 10-digit mobile number'); return; }
+  otpSent=true; document.getElementById('otpSection').classList.remove('hidden');
+  document.getElementById('sendOtpBtn').textContent='Resend OTP';
+  showToast(`OTP sent to +91 ${phone} • Demo OTP is 1234`);
+}
+function verifyOtp(){
+  const otp=document.getElementById('otpInput').value;
+  if(otp==='1234'){ 
+    localStorage.setItem('hookstar_user', JSON.stringify({phone: document.getElementById('phoneInput').value, name:'Creator'}));
+    document.getElementById('authModal').classList.add('hidden');
+    document.getElementById('userBadge').textContent='✓ Logged in';
+    document.getElementById('userBadge').className='bg-green-100 border border-green-200 text-green-700 text-[11px] font-bold px-2.5 py-1 rounded-full';
+    showToast('Logged in successfully ✓ Welcome to Hookstar!');
+    updateAuthUI();
+  } else { showToast('Wrong OTP. Try 1234 for demo'); }
+}
+function updateAuthUI(){
+  const u=JSON.parse(localStorage.getItem('hookstar_user')||'null');
+  if(u){ document.getElementById('authBtn').textContent='✓ ' + u.phone; }
+}
+updateAuthUI();
+
+// Override openDetail to check freemium
+const _origOpenDetail = openDetail;
+openDetail = function(id){
+  if(!checkFreemium()) return;
+  _origOpenDetail(id);
+}
+
+// Hook original cardHTML to add whatsapp button inside detail? We'll add buttons in modal dynamically
+
+
+// AI Hook Generator (Local demo + Real OpenAI via /api/generate)
+async function generateAIHooks(){
+  const topic = document.getElementById('aiTopic').value.trim();
+  const lang = document.getElementById('aiLang').value;
+  const cat = document.getElementById('aiCategory').value;
+  if(!topic){ showToast('Enter a topic first (e.g. saree, gym)'); return; }
+  const btn = document.getElementById('aiBtn');
+  btn.textContent='⏳ Generating...'; btn.disabled=true;
+  const results = document.getElementById('aiResults');
+  results.classList.remove('hidden'); results.innerHTML='<div class="text-center py-4 text-sm text-slate-500">Generating viral hooks with AI...</div>';
+  
+  // Try real API if available, else fallback to local templates
+  let hooks = null;
+  try {
+    const res = await fetch('/api/generate', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({topic, lang, cat})});
+    if(res.ok){ const data = await res.json(); if(data.hooks) hooks = data.hooks; }
+  } catch(e){}
+
+  if(!hooks){
+    // Local demo generation - 5 templates
+    const templates = [
+      `Ye 1 galti mat karo warna ${topic} fail ho jayega!`,
+      `Wait for it... ${topic} ka price sunke shock ho jaoge 😱`,
+      `POV: Sharma ji ka ladka finally ${topic} se wapas aaya 😭`,
+      `${topic} ka ye secret koi nahi batata 🤫`,
+      `1 din me ${topic} se 10k kaise kamaye? Ye dekho!`
+    ];
+    // Translate if bhojpuri/tamil etc - simple prefix
+    const langMap = { Bhojpuri: 'Are la la! ', Tamil: 'Chennai ponnu... ', Telugu: 'Telugu ammai... ' };
+    hooks = templates.map((h,i)=> {
+      let txt = h;
+      if(lang==='Bhojpuri' && i===0) txt = `ई 1 गलती मत करीं ना त ${topic} फेल हो जाई!`;
+      if(lang==='Bhojpuri' && i===1) txt = `रुकीं... ${topic} के दाम सुन के शॉक हो जाइब 😱`;
+      if(lang==='Tamil' && langMap[lang]) txt = langMap[lang] + h;
+      return {text: txt, why: `Curiosity + ${cat} • Works for ${lang}`, template: txt.replace(topic, '[YOUR TOPIC]')};
+    });
+  }
+  
+  results.innerHTML = hooks.map((h, i)=> `
+    <div class="border-2 border-slate-100 rounded-xl p-3 hover:border-purple-200 bg-gradient-to-r from-white to-purple-50/50">
+      <div class="flex justify-between items-start gap-2">
+        <p class="font-bold text-sm flex-1">"${h.text}"</p>
+        <span class="text-[10px] bg-purple-600 text-white px-2 py-0.5 rounded-full">${lang}</span>
+      </div>
+      <p class="text-xs text-slate-600 mt-1">${h.why}</p>
+      <div class="flex gap-2 mt-2">
+        <button onclick="navigator.clipboard.writeText('${h.text.replace(/'/g, "\'")}'); showToast('Copied ✓')" class="text-xs bg-slate-900 text-white px-3 py-1.5 rounded-full font-bold">Copy</button>
+        <button onclick="document.getElementById('aiModal').classList.add('hidden'); document.getElementById('searchInput').value='${h.text.split(' ').slice(0,3).join(' ')}'; searchQ='${h.text.split(' ').slice(0,2).join(' ')}'; render(); showToast('Searching similar hooks...')" class="text-xs border bg-white px-3 py-1.5 rounded-full font-bold">Find Similar</button>
+        <button onclick="shareWhatsAppAI('${h.text.replace(/'/g, "\'")}')" class="text-xs bg-green-500 text-white px-3 py-1.5 rounded-full font-bold"><i class="fa-brands fa-whatsapp"></i> Share</button>
+      </div>
+    </div>
+  `).join('');
+  btn.textContent='✨ Generate 5 Hooks'; btn.disabled=false;
+  showToast('5 hooks generated ✓');
+}
+function shareWhatsAppAI(text){
+  const url = encodeURIComponent(`🔥 AI Hook from Hookstar:\n"${text}"\n\nTry Hookstar: https://hookstar.vercel.app`);
+  window.open(`https://wa.me/?text=${url}`, '_blank');
+}
+
+// Razorpay Real Integration (needs RAZORPAY_KEY_ID)
+function openRazorpay(){
+  const key = window.RAZORPAY_KEY_ID || 'rzp_test_demo';
+  if(key==='rzp_test_demo'){
+    // demo fallback
+    activatePro(); return;
+  }
+  const options = {
+    key: key,
+    amount: 19900,
+    currency: 'INR',
+    name: 'Hookstar Pro',
+    description: 'Unlimited hooks & downloads',
+    handler: function(resp){ 
+      localStorage.setItem('hookstar_payment', JSON.stringify(resp));
+      activatePro(); showToast('Payment success ✓ Pro activated!');
+      // TODO: verify on server via /api/verify
+    },
+    prefill: { contact: JSON.parse(localStorage.getItem('hookstar_user')||'{}').phone || '' }
+  };
+  const rzp = new Razorpay(options); rzp.open();
+}
+// MSG91 Real OTP (needs MSG91_AUTH_KEY on server)
+async function sendRealOtp(phone){
+  // This calls your serverless function /api/send-otp which uses MSG91
+  const res = await fetch('/api/send-otp', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({phone})});
+  return res.ok;
+}
+
+render();
+</script>
+</body>
+</html>
